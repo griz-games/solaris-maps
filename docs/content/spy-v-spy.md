@@ -15,7 +15,7 @@ Your starting position has a galactic core that is worth more than everything el
 
 ## The Map
 
-![zoom:](assets/spy-v-spy-irregular-map.svg)
+![zoom:](assets/spy-v-spy-map.svg)
 
 ## Map features
 
