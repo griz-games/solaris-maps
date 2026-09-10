@@ -1680,7 +1680,7 @@ def render_figures(data: dict) -> None:
     # --- the whole ring ---------------------------------------------------
     whole = render.draw(
         data,
-        render.Options(resources=False, ships=False, margin=260.0),
+        render.Options(resources=True, ships=False, margin=260.0),
         annotate_over=lambda ctx: list(mark_cores(ctx)) + list(mark_posts(ctx)),
     )
     target = out_dir / f"{stem}.svg"

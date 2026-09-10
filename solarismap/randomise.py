@@ -24,7 +24,7 @@ are unfair on a grown map:
 from __future__ import annotations
 
 import math
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 
 from . import generate, geometry, rules
 
@@ -143,7 +143,9 @@ def randomise_resources(stars: Sequence[dict], rng: generate.Rng, *,
 def balance_by_channel(stars: Sequence[dict], capitals: Sequence[dict],
                        horizon: float, *, minimum: int = MIN_RESOURCES,
                        maximum: int = MAX_RESOURCES, rounds: int = 40,
-                       damping: float = 0.5, tolerance: float = 0.2) -> None:
+                       damping: float = 0.5, tolerance: float = 0.2,
+                       fixed: Sequence[dict] = (),
+                       belongs: Callable[[dict], Sequence[int]] | None = None) -> None:
     """Even out each resource channel across players, in place. Not upstream.
 
     Splitting the channels creates a second fairness problem on top of the one
@@ -163,22 +165,45 @@ def balance_by_channel(stars: Sequence[dict], capitals: Sequence[dict],
 
     Only stars with no `playerId` move, so run it after players are assigned and
     a fixed opening survives untouched.
+
+    `fixed` is for stars that count but must not move - a terrain prize the game
+    prices itself, say. They are added into each player's totals, so the
+    balancing knows they are there, and are never nudged: the ordinary field
+    around them becomes the ballast that pays for an uneven scatter. Without
+    this, levelling a field that contains a handful of 150-point special stars
+    means levelling everything *except* the thing that unbalanced it.
+
+    `belongs` replaces `horizon` when you want to level something other than a
+    neighbourhood: give it a star, get back the indices of the players it counts
+    for. A Voronoi assignment - each star to whoever is nearest - levels the
+    ground a player would end up owning rather than the ground they can see from
+    home, and the two are different questions with different answers.
     """
+    if belongs is None:
+        def belongs(star: dict) -> Sequence[int]:
+            here = geometry.star_point(star)
+            return [i for i, c in enumerate(capitals)
+                    if geometry.dist(here, geometry.star_point(c)) <= horizon]
+
     reach: dict[str, list[int]] = {}
     for star in stars:
         if star.get("playerId") is not None:
             continue
-        here = geometry.star_point(star)
-        reach[star["id"]] = [i for i, c in enumerate(capitals)
-                             if geometry.dist(here, geometry.star_point(c)) <= horizon]
+        reach[star["id"]] = list(belongs(star))
     neutrals = [s for s in stars if s["id"] in reach]
     if not neutrals or not capitals:
         return
 
+    anchored = [(star, list(belongs(star))) for star in fixed]
+
     for channel in rules.RESOURCE_CHANNELS:
         values = {s["id"]: float(s["naturalResources"][channel]) for s in neutrals}
+        base = [0.0] * len(capitals)
+        for star, indices in anchored:
+            for index in indices:
+                base[index] += float(star["naturalResources"][channel])
         for _ in range(rounds):
-            totals = [0.0] * len(capitals)
+            totals = list(base)
             for star in neutrals:
                 for index in reach[star["id"]]:
                     totals[index] += values[star["id"]]

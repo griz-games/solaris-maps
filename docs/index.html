@@ -10,6 +10,8 @@
     --bg: #05070b;
     --panel: #0b1017;
     --edge: #1b2531;
+    --figure: #111a24;
+    --figure-edge: #33455a;
     --ink: #dbe5ef;
     --muted: #8fa3b8;
     --faint: #5b6b7f;
@@ -122,12 +124,17 @@ a:hover { text-decoration: underline; }
 .doc img { max-width: 100%; height: auto; border-radius: 8px; }
 
 /* ---- map viewer ---- */
+/* --figure is the ground solarismap.render paints a map on (Palette.space).
+   Keeping the stage on it means the letterboxing around a zoomed figure is the
+   same colour as the figure, so the viewer reads as one lit surface sitting on
+   the page rather than a black hole in it. Change both together or neither. */
 .viewer {
     margin: 24px 0;
-    border: 1px solid var(--edge);
+    border: 1px solid var(--figure-edge);
     border-radius: 10px;
     overflow: hidden;
-    background: #000;
+    background: var(--figure);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
 }
 .viewer-stage {
     position: relative;
@@ -135,7 +142,7 @@ a:hover { text-decoration: underline; }
     overflow: hidden;
     cursor: grab;
     touch-action: none;
-    background: #000;
+    background: var(--figure);
 }
 .viewer-stage.dragging { cursor: grabbing; }
 .viewer-stage img {

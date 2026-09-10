@@ -246,6 +246,10 @@ def scan_radius(star: dict, scanning_level: int, specialist_scanning: int = 0) -
 
 class Palette:
     ink = "#000000"
+    # The ground a map is drawn on. Lifted off pure black so a figure reads
+    # as its own surface against the near-black page it is embedded in
+    # rather than merging with it; still dark enough that a star carries.
+    space = "#111a24"
     paper = "#e8eef5"
     muted = "#8fa3b8"
     faint = "#5b6b7f"
@@ -306,7 +310,7 @@ class Options:
                  ships: bool = True, scan_circles: bool = False,
                  hyperspace_circles: bool = False, wormhole_links: bool = True,
                  scanning_level: int | None = None, hyperspace_level: int | None = None,
-                 background: str | None = PALETTE.ink, margin: float = 120.0,
+                 background: str | None = PALETTE.space, margin: float = 120.0,
                  focus: tuple[float, float, float] | None = None,
                  star_scale: float = 1.0):
         self.labels = labels                    # star ids

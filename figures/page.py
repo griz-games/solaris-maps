@@ -26,7 +26,7 @@ def esc(text) -> str:
 #
 # The tokens are the ones `docs/index.html` already uses - the project has a
 # deep-space identity and this report belongs to it. It is also the only ground
-# the figures work on: `render.draw` paints a map on `Palette.ink`, pure black,
+# the figures work on: `render.draw` paints a map on `Palette.space`, a near-black,
 # so the five galaxy plates are black whatever the viewer's theme is, and a
 # light page would frame them badly.
 #

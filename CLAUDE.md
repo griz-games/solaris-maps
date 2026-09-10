@@ -77,7 +77,7 @@ themselves, so they run from anywhere.
 
 **Determinism is the regression test.** `python maps/spy_v_spy.py` reproduces `out/spy_v_spy.json` byte for
 byte — md5 `65bec4a2b2ace345264162effc34902d`. If that changes and you did not change the layout deliberately,
-something broke. `maps/spy_v_spy_irregular.py` is the same deal — md5 `f2b0f9e186bf47004c766134e482468b` —
+something broke. `maps/spy_v_spy_irregular.py` is the same deal — md5 `f4ff46d6642c480d4e142f58a158dca3` —
 even though every pod in it is grown: the draws are seeded, so the search is reproducible too.
 
 ## Conventions

@@ -314,6 +314,11 @@ LOW_VALUE_BIAS = 0.55                                   # the editor's exponenti
 # so this curve says nothing about the opening - it prices the map moved into.
 RADIUS_WEIGHT = 0.50                                    # positive: poor at the fringe
 BALANCE_HORIZON = 3.0 * HOP                             # three jumps, for balance_by_channel
+TERRITORY_TOLERANCE = 0.35                              # how level the territory pass leaves the
+                                                        # ground a player ends up owning. Not 0:
+                                                        # unequal ground is what makes a seat a
+                                                        # seat, and pricing terrain properly cost
+                                                        # some of that evenness back
 
 CORE_NR = 100                                           # the pod's middle: a capital's twin,
 CORE_INFRASTRUCTURE = {"economy": 5, "industry": 5, "science": 1}    # unowned and empty
@@ -1081,6 +1086,75 @@ def build() -> tuple[list[dict], list[dict]]:
                                 and not star["isNebula"] and not star["isAsteroidField"]
                                 and not star["isBlackHole"] and not star["isPulsar"])
 
+    # ---- what the terrain is worth ---------------------------------------
+    # map.ts does not merely flag a special star, it overwrites the one channel
+    # that gives the terrain its meaning - a nebula's science, an asteroid
+    # field's economy, a binary's industry - with 1.5 to 3 times the game's
+    # maximum natural resources. That is 75 to 150 against this map's 15-55
+    # neutral, and it is meant to be that lopsided: a special star is a prize
+    # worth crossing a pod for, not an ordinary star leaning one way.
+    #
+    # Last, and only over the unowned field, so it reads final flags and leaves
+    # every designed number alone: the openings stay identical, the middle stays
+    # the pod's biggest prize across all three channels, and a post stays a
+    # lookout. The rest of the pod was balanced before this, so the wealth this
+    # adds rides on top of a level field - which holds because `balance_terrain`
+    # has already given every player much the same terrain to begin with.
+    randomise.apply_terrain_resources(
+        [s for s in stars if s["playerId"] is None and s["_role"] not in ("core", "post")],
+        generate.Rng(f"{SEED}:terrain-resources"), split=True)
+
+    # Then the ordinary field pays for the scatter. A special star is worth three
+    # of its neighbours now, so terrain counts that were close enough before -
+    # one player with a nebula in reach, another with six - are a channel apart
+    # once they are priced, and the counts cannot be levelled much further
+    # without taking the belts apart. So level what is around them instead:
+    # nudge the plain stars only, with the special ones counted but pinned, and
+    # every prize keeps exactly what map.ts gave it while the neighbourhood
+    # totals come back together.
+    special = {s["id"] for s in stars
+               if s["isNebula"] or s["isAsteroidField"] or s["isBinaryStar"]}
+    movable = [s for s in stars
+               if s["_role"] not in ("core", "post") and s["id"] not in special]
+    pinned = [s for s in stars if s["id"] in special]
+
+    # And a second question the first one does not answer. Three jumps from home
+    # is what a player can reach; territory is what they end up owning, carved
+    # by who is nearest, and the two disagree - a pod's outer seats hold more
+    # ground than its inner ones. Terrain widened that gap, because one
+    # 150-point prize landing in your half is worth six ordinary stars.
+    owned_points: dict[str, list[tuple[float, float]]] = {}
+    for star in stars:
+        if star["playerId"] is not None:
+            owned_points.setdefault(star["playerId"], []).append(point_of(star))
+    seats = [owned_points[c["playerId"]] for c in all_capitals]
+
+    def territory_of(star: dict) -> list[int]:
+        here = point_of(star)
+        return [min(range(len(seats)),
+                    key=lambda i: min(dist(here, p) for p in seats[i]))]
+
+    territory_pinned = [s for s in stars
+                        if s["id"] in special or s["_role"] in ("core", "post")]
+
+    # Both questions pull on the same lever - the plain stars - so alternate
+    # them in short bursts rather than running each to convergence and letting
+    # whichever went last win. Neighbourhood first and last, because that is the
+    # one the checks band; territory in between, at a loose tolerance, because
+    # the aim is to take the edge off the gap rather than hand every player the
+    # same ground.
+    for _ in range(3):
+        randomise.balance_by_channel(
+            movable, all_capitals, BALANCE_HORIZON, minimum=NR_MIN, maximum=NR_MAX,
+            rounds=12, fixed=pinned)
+        randomise.balance_by_channel(
+            movable, all_capitals, BALANCE_HORIZON, minimum=NR_MIN, maximum=NR_MAX,
+            rounds=12, tolerance=TERRITORY_TOLERANCE, belongs=territory_of,
+            fixed=territory_pinned)
+    randomise.balance_by_channel(
+        movable, all_capitals, BALANCE_HORIZON, minimum=NR_MIN, maximum=NR_MAX,
+        rounds=12, fixed=pinned)
+
     # ---- wormholes: the ring, unchanged from the placed map ---------------
     # Slot k in pod g pairs with the k-th pod along, and slot k always meets slot
     # 7-k, so every link runs gateway to post. Both ends start neutral.
@@ -1507,7 +1581,7 @@ def render_figures(data: dict) -> None:
                              dash="14 10")
             yield ctx.circle(cx, cy, POST_SCAN, ctx.palette.green, 1.4, 0.20, dash="6 12")
 
-    whole = render.draw(data, render.Options(resources=False, ships=False, margin=260.0),
+    whole = render.draw(data, render.Options(resources=True, ships=False, margin=260.0),
                         annotate_over=lambda ctx: list(mark(ctx)))
     target = out_dir / f"{stem}.svg"
     target.write_text(whole, encoding="utf-8")
