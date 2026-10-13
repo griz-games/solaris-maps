@@ -1,0 +1,408 @@
+100 maps, 3200 seats, built in 6.1s
+cell size: mean 20.0 stars, range 9-32 (6 of them held at tick 0)
+
+=== horizon: cycle 5 - 34 strategies in 54s ===
+Ships produced by cycle 5:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +0, ceiling none, theta 0, sci 0%, M                 1032    1020    954-1102    12.3    47% @84  42.5   5.0  2.0 2.00 1.14 1.14
+  carriers +3, ceiling 60, theta 5, sci 5%, M2 B                1232    1238   1151-1320    13.8   100% @42  53.3  20.5  2.5 2.00 2.02 1.14
+
+carriers, the other four at the optimum:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +0, ceiling 60, theta 5, sci 5%, M2 B                1009     998    892-1120    12.3    47% @84  51.0  14.9  3.1 2.00 2.13 1.14
+  carriers +1, ceiling 60, theta 5, sci 5%, M2 B                1192    1201   1093-1296    13.7    98% @62  53.2  17.8  2.6 2.00 2.03 1.14
+  carriers +2, ceiling 60, theta 5, sci 5%, M2 B                1230    1235   1146-1322    13.8   100% @49  53.5  19.5  2.6 2.00 2.02 1.14
+  carriers +3, ceiling 60, theta 5, sci 5%, M2 B                1232    1238   1151-1320    13.8   100% @42  53.3  20.5  2.5 2.00 2.02 1.14
+  carriers +4, ceiling 60, theta 5, sci 5%, M2 B                1223    1227   1145-1310    13.8   100% @38  53.0  20.9  2.5 2.00 2.02 1.14
+
+ceiling, the other four at the optimum:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +3, ceiling 30, theta 5, sci 5%, M2 B                1071    1068    981-1160    13.8   100% @42  53.9  20.5  3.7 2.00 2.34 1.14
+  carriers +3, ceiling 45, theta 5, sci 5%, M2 B                1188    1184   1081-1291    13.8   100% @42  53.4  20.5  2.7 2.00 2.06 1.14
+  carriers +3, ceiling 60, theta 5, sci 5%, M2 B                1232    1238   1151-1320    13.8   100% @42  53.3  20.5  2.5 2.00 2.02 1.14
+  carriers +3, ceiling 90, theta 5, sci 5%, M2 B                1178    1173   1101-1249    13.8   100% @42  53.0  20.5  2.5 2.00 2.02 1.14
+  carriers +3, ceiling none, theta 5, sci 5%, M2 B              1161    1157   1076-1240    13.8   100% @42  52.7  20.5  2.5 2.00 2.02 1.14
+
+theta, the other four at the optimum:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +3, ceiling 60, theta 0, sci 5%, M2 B                1181    1189   1108-1264    13.8   100% @42  46.0   5.0  2.5 2.00 2.01 1.14
+  carriers +3, ceiling 60, theta 2.5, sci 5%, M2 B              1206    1213   1128-1293    13.8   100% @42  48.2   8.8  2.5 2.00 2.01 1.14
+  carriers +3, ceiling 60, theta 5, sci 5%, M2 B                1232    1238   1151-1320    13.8   100% @42  53.3  20.5  2.5 2.00 2.02 1.14
+  carriers +3, ceiling 60, theta 10, sci 5%, M2 B               1141    1142   1071-1215    13.8   100% @42  58.1  40.0  3.2 2.00 2.09 1.14
+  carriers +3, ceiling 60, theta 15, sci 5%, M2 B                906     905    845-970     13.8   100% @42  58.9  56.6  3.9 2.00 2.22 1.14
+  carriers +3, ceiling 60, theta 20, sci 5%, M2 B                733     726    675-786     13.8   100% @42  58.3  66.2  4.3 2.00 2.26 1.14
+
+science, the other four at the optimum:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +3, ceiling 60, theta 5, sci 0%, M2 B                1224    1229   1140-1313    13.8   100% @42  52.8  20.5  2.0 2.00 2.00 1.14
+  carriers +3, ceiling 60, theta 5, sci 5%, M2 B                1232    1238   1151-1320    13.8   100% @42  53.3  20.5  2.5 2.00 2.02 1.14
+  carriers +3, ceiling 60, theta 5, sci 10%, M2 B               1222    1227   1144-1308    13.8   100% @42  53.4  20.5  4.7 2.00 2.51 1.14
+  carriers +3, ceiling 60, theta 5, sci 15%, M2 B               1206    1210   1131-1286    13.8   100% @42  53.1  20.4  6.4 2.00 2.89 1.14
+  carriers +3, ceiling 60, theta 5, sci 20%, M2 B               1180    1182   1108-1257    13.8   100% @42  52.3  20.4  8.3 2.00 3.23 1.14
+  carriers +3, ceiling 60, theta 5, sci 30%, M2 B               1122    1125   1054-1193    13.8   100% @42  50.7  20.4 11.2 2.00 3.74 1.14
+
+order, the other four at the optimum:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +3, ceiling 60, theta 5, sci 5%, none                1100    1105   1027-1178    13.8   100% @42  51.6  20.5  2.5 1.14 1.14 1.14
+  carriers +3, ceiling 60, theta 5, sci 5%, M                   1224    1230   1143-1310    13.8   100% @42  51.6  20.5  2.5 2.08 1.14 1.14
+  carriers +3, ceiling 60, theta 5, sci 5%, B                   1135    1139   1059-1216    13.8   100% @42  55.5  20.5  2.6 1.14 2.59 1.14
+  carriers +3, ceiling 60, theta 5, sci 5%, T                   1117    1121   1044-1193    13.8   100% @42  53.4  20.8  2.5 1.14 1.14 2.07
+  carriers +3, ceiling 60, theta 5, sci 5%, H3 M                1113    1117   1040-1192    13.9   100% @42  51.8  20.5  2.5 1.47 1.14 1.14
+  carriers +3, ceiling 60, theta 5, sci 5%, M2 B                1232    1238   1151-1320    13.8   100% @42  53.3  20.5  2.5 2.00 2.02 1.14
+  carriers +3, ceiling 60, theta 5, sci 5%, M2 T2 M             1228    1234   1147-1315    13.8   100% @42  52.6  20.5  2.5 2.00 1.14 2.00
+  carriers +3, ceiling 60, theta 5, sci 5%, B3 M                1135    1139   1060-1216    13.8   100% @42  55.5  20.5  2.6 1.15 2.59 1.14
+  carriers +3, ceiling 60, theta 5, sci 5%, M2 T2 B             1229    1235   1148-1317    13.8   100% @42  53.0  20.5  2.5 2.00 1.53 2.00
+  carriers +3, ceiling 60, theta 5, sci 5%, T2 B3 M3 B          1125    1129   1053-1203    13.8   100% @42  55.2  20.8  2.5 1.14 2.02 2.00
+  carriers +3, ceiling 60, theta 5, sci 5%, B3 T2 M3 B          1135    1139   1059-1216    13.8   100% @42  55.5  20.5  2.6 1.14 2.59 1.15
+  carriers +3, ceiling 60, theta 5, sci 5%, M2 B3 T2 M3 B       1232    1238   1151-1320    13.8   100% @42  53.3  20.5  2.5 2.00 2.02 1.14
+  carriers +3, ceiling 60, theta 5, sci 5%, B4 M3 T3 B          1135    1139   1059-1216    13.8   100% @42  55.5  20.5  2.6 1.14 2.59 1.14
+  carriers +3, ceiling 60, theta 5, sci 5%, X2 B3 M3 B          1131    1131   1051-1212    13.8   100% @42  53.8  20.5  2.5 1.39 2.12 1.38
+  carriers +3, ceiling 60, theta 5, sci 5%, robin               1194    1200   1111-1283    13.8   100% @42  55.6  20.5  2.5 2.00 2.00 1.54
+
+optimum spent economy 173 (7%), industry 2078 (89%), science 18 (1%), carriers 75 (3%)
+  cycle   ships   ind  econ  sci  stars  unspent
+      1     136  30.1  19.0  2.5   15.6       56
+      2     330  37.5  20.4  2.5   18.9       42
+      3     588  43.3  20.5  2.5   19.7       34
+      5    1232  53.3  20.5  2.5   19.8       37
+
+Everything evaluated at cycle 5, ranked:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +3, ceiling 60, theta 5, sci 5%, M2 B                1232    1238   1151-1320    13.8   100% @42  53.3  20.5  2.5 2.00 2.02 1.14
+  carriers +3, ceiling 60, theta 5, sci 5%, M2 B3 T2 M3 B       1232    1238   1151-1320    13.8   100% @42  53.3  20.5  2.5 2.00 2.02 1.14
+  carriers +2, ceiling 60, theta 5, sci 5%, M2 B                1230    1235   1146-1322    13.8   100% @49  53.5  19.5  2.6 2.00 2.02 1.14
+  carriers +3, ceiling 60, theta 5, sci 5%, M2 T2 B             1229    1235   1148-1317    13.8   100% @42  53.0  20.5  2.5 2.00 1.53 2.00
+  carriers +3, ceiling 60, theta 5, sci 5%, M2 T2 M             1228    1234   1147-1315    13.8   100% @42  52.6  20.5  2.5 2.00 1.14 2.00
+  carriers +3, ceiling 60, theta 5, sci 5%, M                   1224    1230   1143-1310    13.8   100% @42  51.6  20.5  2.5 2.08 1.14 1.14
+  carriers +3, ceiling 60, theta 5, sci 0%, M2 B                1224    1229   1140-1313    13.8   100% @42  52.8  20.5  2.0 2.00 2.00 1.14
+  carriers +4, ceiling 60, theta 5, sci 5%, M2 B                1223    1227   1145-1310    13.8   100% @38  53.0  20.9  2.5 2.00 2.02 1.14
+  carriers +3, ceiling 60, theta 5, sci 10%, M2 B               1222    1227   1144-1308    13.8   100% @42  53.4  20.5  4.7 2.00 2.51 1.14
+  carriers +3, ceiling 60, theta 2.5, sci 5%, M2 B              1206    1213   1128-1293    13.8   100% @42  48.2   8.8  2.5 2.00 2.01 1.14
+  carriers +3, ceiling 60, theta 5, sci 15%, M2 B               1206    1210   1131-1286    13.8   100% @42  53.1  20.4  6.4 2.00 2.89 1.14
+  carriers +3, ceiling 60, theta 5, sci 5%, robin               1194    1200   1111-1283    13.8   100% @42  55.6  20.5  2.5 2.00 2.00 1.54
+  carriers +1, ceiling 60, theta 5, sci 5%, M2 B                1192    1201   1093-1296    13.7    98% @62  53.2  17.8  2.6 2.00 2.03 1.14
+  carriers +3, ceiling 45, theta 5, sci 5%, M2 B                1188    1184   1081-1291    13.8   100% @42  53.4  20.5  2.7 2.00 2.06 1.14
+  carriers +3, ceiling 60, theta 0, sci 5%, M2 B                1181    1189   1108-1264    13.8   100% @42  46.0   5.0  2.5 2.00 2.01 1.14
+  carriers +3, ceiling 60, theta 5, sci 20%, M2 B               1180    1182   1108-1257    13.8   100% @42  52.3  20.4  8.3 2.00 3.23 1.14
+  carriers +3, ceiling 90, theta 5, sci 5%, M2 B                1178    1173   1101-1249    13.8   100% @42  53.0  20.5  2.5 2.00 2.02 1.14
+  carriers +3, ceiling none, theta 5, sci 5%, M2 B              1161    1157   1076-1240    13.8   100% @42  52.7  20.5  2.5 2.00 2.02 1.14
+  carriers +3, ceiling 60, theta 10, sci 5%, M2 B               1141    1142   1071-1215    13.8   100% @42  58.1  40.0  3.2 2.00 2.09 1.14
+  carriers +3, ceiling 60, theta 5, sci 5%, B3 M                1135    1139   1060-1216    13.8   100% @42  55.5  20.5  2.6 1.15 2.59 1.14
+  carriers +3, ceiling 60, theta 5, sci 5%, B3 T2 M3 B          1135    1139   1059-1216    13.8   100% @42  55.5  20.5  2.6 1.14 2.59 1.15
+  carriers +3, ceiling 60, theta 5, sci 5%, B4 M3 T3 B          1135    1139   1059-1216    13.8   100% @42  55.5  20.5  2.6 1.14 2.59 1.14
+  carriers +3, ceiling 60, theta 5, sci 5%, B                   1135    1139   1059-1216    13.8   100% @42  55.5  20.5  2.6 1.14 2.59 1.14
+  carriers +3, ceiling 60, theta 5, sci 5%, X2 B3 M3 B          1131    1131   1051-1212    13.8   100% @42  53.8  20.5  2.5 1.39 2.12 1.38
+  carriers +3, ceiling 60, theta 5, sci 5%, T2 B3 M3 B          1125    1129   1053-1203    13.8   100% @42  55.2  20.8  2.5 1.14 2.02 2.00
+  carriers +3, ceiling 60, theta 5, sci 30%, M2 B               1122    1125   1054-1193    13.8   100% @42  50.7  20.4 11.2 2.00 3.74 1.14
+  carriers +3, ceiling 60, theta 5, sci 5%, T                   1117    1121   1044-1193    13.8   100% @42  53.4  20.8  2.5 1.14 1.14 2.07
+  carriers +3, ceiling 60, theta 5, sci 5%, H3 M                1113    1117   1040-1192    13.9   100% @42  51.8  20.5  2.5 1.47 1.14 1.14
+  carriers +3, ceiling 60, theta 5, sci 5%, none                1100    1105   1027-1178    13.8   100% @42  51.6  20.5  2.5 1.14 1.14 1.14
+  carriers +3, ceiling 30, theta 5, sci 5%, M2 B                1071    1068    981-1160    13.8   100% @42  53.9  20.5  3.7 2.00 2.34 1.14
+  carriers +0, ceiling none, theta 0, sci 0%, M                 1032    1020    954-1102    12.3    47% @84  42.5   5.0  2.0 2.00 1.14 1.14
+  carriers +0, ceiling 60, theta 5, sci 5%, M2 B                1009     998    892-1120    12.3    47% @84  51.0  14.9  3.1 2.00 2.13 1.14
+  carriers +3, ceiling 60, theta 15, sci 5%, M2 B                906     905    845-970     13.8   100% @42  58.9  56.6  3.9 2.00 2.22 1.14
+  carriers +3, ceiling 60, theta 20, sci 5%, M2 B                733     726    675-786     13.8   100% @42  58.3  66.2  4.3 2.00 2.26 1.14
+
+=== horizon: cycle 10 - 78 strategies in 182s ===
+Ships produced by cycle 10:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +0, ceiling none, theta 0, sci 0%, M                 2785    2774   2597-2961    13.8  100% @105  55.5   5.0  2.0 3.00 1.43 1.41
+  carriers +2, ceiling 45, theta 5, sci 15%, robin              4013    4010   3655-4356    13.8   100% @49 100.7  55.3 14.7 3.28 3.96 3.02
+
+carriers, the other four at the optimum:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +0, ceiling 45, theta 5, sci 15%, robin              3524    3511   3203-3826    13.8  100% @105  96.1  50.8 16.2 3.48 3.98 3.05
+  carriers +1, ceiling 45, theta 5, sci 15%, robin              3970    3974   3617-4309    13.8   100% @63 100.4  55.4 14.7 3.27 3.96 3.02
+  carriers +2, ceiling 45, theta 5, sci 15%, robin              4013    4010   3655-4356    13.8   100% @49 100.7  55.3 14.7 3.28 3.96 3.02
+  carriers +3, ceiling 45, theta 5, sci 15%, robin              4000    3992   3634-4350    13.8   100% @42 100.4  55.1 14.7 3.27 3.96 3.02
+  carriers +4, ceiling 45, theta 5, sci 15%, robin              3971    3960   3604-4316    13.8   100% @38  99.9  54.9 14.6 3.27 3.96 3.03
+
+ceiling, the other four at the optimum:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +2, ceiling 30, theta 5, sci 15%, robin              3995    3988   3616-4353    13.8   100% @49 101.9  56.9 15.4 3.40 3.98 3.05
+  carriers +2, ceiling 45, theta 5, sci 15%, robin              4013    4010   3655-4356    13.8   100% @49 100.7  55.3 14.7 3.28 3.96 3.02
+  carriers +2, ceiling 60, theta 5, sci 15%, robin              3995    3987   3633-4335    13.8   100% @49 100.4  55.0 14.6 3.26 3.95 3.02
+  carriers +2, ceiling 90, theta 5, sci 15%, robin              3976    3968   3608-4315    13.8   100% @49 100.4  55.0 14.6 3.26 3.95 3.02
+  carriers +2, ceiling none, theta 5, sci 15%, robin            3976    3967   3607-4315    13.8   100% @49 100.4  55.0 14.6 3.26 3.95 3.02
+
+theta, the other four at the optimum:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +2, ceiling 45, theta 0, sci 15%, robin              3245    3246   3002-3494    13.8   100% @49  67.9   5.0  6.4 2.97 3.29 2.71
+  carriers +2, ceiling 45, theta 2.5, sci 15%, robin            3811    3802   3460-4132    13.8   100% @49  85.8  28.3 11.9 3.12 3.77 2.93
+  carriers +2, ceiling 45, theta 5, sci 15%, robin              4013    4010   3655-4356    13.8   100% @49 100.7  55.3 14.7 3.28 3.96 3.02
+  carriers +2, ceiling 45, theta 10, sci 15%, robin             3484    3470   3172-3783    13.8   100% @49 109.6  89.3 18.6 3.64 4.01 3.13
+  carriers +2, ceiling 45, theta 15, sci 15%, robin             3058    3061   2807-3320    13.8   100% @49 109.5 106.3 20.0 3.72 4.02 3.17
+  carriers +2, ceiling 45, theta 20, sci 15%, robin             2718    2717   2440-2986    13.8   100% @49 108.0 117.8 20.8 3.75 4.03 3.18
+
+science, the other four at the optimum:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +2, ceiling 45, theta 5, sci 0%, robin               3655    3649   3349-3966    13.8   100% @49  98.2  55.3  2.0 2.01 2.73 2.00
+  carriers +2, ceiling 45, theta 5, sci 5%, robin               3822    3818   3460-4160    13.8   100% @49 100.7  55.4  4.6 2.58 2.99 2.17
+  carriers +2, ceiling 45, theta 5, sci 10%, robin              3984    3980   3623-4334    13.8   100% @49 101.0  55.4 11.1 2.99 3.65 2.86
+  carriers +2, ceiling 45, theta 5, sci 15%, robin              4013    4010   3655-4356    13.8   100% @49 100.7  55.3 14.7 3.28 3.96 3.02
+  carriers +2, ceiling 45, theta 5, sci 20%, robin              4009    4002   3649-4352    13.8   100% @49  99.3  55.4 18.9 3.73 4.05 3.25
+  carriers +2, ceiling 45, theta 5, sci 30%, robin              3892    3891   3551-4220    13.8   100% @49  95.3  55.5 25.9 4.02 4.53 3.81
+
+order, the other four at the optimum:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +2, ceiling 45, theta 5, sci 15%, none               2911    2891   2657-3160    13.8   100% @49  84.3  54.2 12.3 1.43 1.43 1.41
+  carriers +2, ceiling 45, theta 5, sci 15%, M                  3831    3817   3476-4159    13.8   100% @49  84.3  54.2 12.3 4.06 1.43 1.41
+  carriers +2, ceiling 45, theta 5, sci 15%, B                  3267    3254   2981-3544    13.8   100% @49  99.9  54.7 14.8 1.43 6.01 1.41
+  carriers +2, ceiling 45, theta 5, sci 15%, T                  3152    3134   2868-3420    13.8   100% @49  95.8  57.8 13.8 1.43 1.43 4.14
+  carriers +2, ceiling 45, theta 5, sci 15%, H3 M               3684    3670   3335-4006    14.0   100% @50  84.7  54.6 12.4 3.94 1.43 1.41
+  carriers +2, ceiling 45, theta 5, sci 15%, M2 B               3573    3577   3275-3870    13.8   100% @49  97.9  54.3 14.4 2.01 5.71 1.41
+  carriers +2, ceiling 45, theta 5, sci 15%, M2 T2 M            3935    3922   3578-4275    13.8   100% @49  88.6  56.0 12.9 4.03 1.43 2.01
+  carriers +2, ceiling 45, theta 5, sci 15%, B3 M               3994    3992   3617-4354    13.8   100% @49  93.9  54.7 13.8 4.00 3.01 1.41
+  carriers +2, ceiling 45, theta 5, sci 15%, M2 T2 B            3645    3648   3355-3940    13.8   100% @49 101.2  56.0 14.9 2.01 5.58 2.01
+  carriers +2, ceiling 45, theta 5, sci 15%, T2 B3 M3 B         3929    3928   3587-4262    13.8   100% @49 101.5  57.8 14.9 3.00 5.13 2.01
+  carriers +2, ceiling 45, theta 5, sci 15%, B3 T2 M3 B         3937    3943   3588-4277    13.8   100% @49 100.4  54.9 14.7 3.00 5.16 2.01
+  carriers +2, ceiling 45, theta 5, sci 15%, M2 B3 T2 M3 B      3919    3923   3575-4252    13.8   100% @49  98.7  54.4 14.4 3.00 5.08 2.01
+  carriers +2, ceiling 45, theta 5, sci 15%, B4 M3 T3 B         3775    3780   3419-4111    13.8   100% @49 100.7  54.7 14.9 3.00 4.63 2.94
+  carriers +2, ceiling 45, theta 5, sci 15%, X2 B3 M3 B         3821    3826   3479-4164    13.8   100% @49  97.7  54.8 14.4 3.00 5.19 1.72
+  carriers +2, ceiling 45, theta 5, sci 15%, robin              4013    4010   3655-4356    13.8   100% @49 100.7  55.3 14.7 3.28 3.96 3.02
+
+optimum spent economy 1103 (14%), industry 6072 (75%), science 842 (10%), carriers 50 (1%)
+  cycle   ships   ind  econ  sci  stars  unspent
+      1      94  19.1  37.4  4.3   14.0       18
+      2     211  24.0  51.1  5.5   18.1       42
+      3     374  37.1  54.8  6.8   19.5       53
+      5     983  59.7  55.3  9.1   19.8       37
+     10    4013 100.7  55.3 14.7   19.8       53
+
+Everything evaluated at cycle 10, ranked:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +2, ceiling 45, theta 5, sci 15%, robin              4013    4010   3655-4356    13.8   100% @49 100.7  55.3 14.7 3.28 3.96 3.02
+  carriers +2, ceiling 45, theta 5, sci 20%, robin              4009    4002   3649-4352    13.8   100% @49  99.3  55.4 18.9 3.73 4.05 3.25
+  carriers +3, ceiling 45, theta 5, sci 15%, robin              4000    3992   3634-4350    13.8   100% @42 100.4  55.1 14.7 3.27 3.96 3.02
+  carriers +2, ceiling 30, theta 5, sci 15%, robin              3995    3988   3616-4353    13.8   100% @49 101.9  56.9 15.4 3.40 3.98 3.05
+  carriers +2, ceiling 60, theta 5, sci 15%, robin              3995    3987   3633-4335    13.8   100% @49 100.4  55.0 14.6 3.26 3.95 3.02
+  carriers +2, ceiling 45, theta 5, sci 15%, B3 M               3994    3992   3617-4354    13.8   100% @49  93.9  54.7 13.8 4.00 3.01 1.41
+  carriers +2, ceiling 45, theta 5, sci 10%, robin              3984    3980   3623-4334    13.8   100% @49 101.0  55.4 11.1 2.99 3.65 2.86
+  carriers +2, ceiling 90, theta 5, sci 15%, robin              3976    3968   3608-4315    13.8   100% @49 100.4  55.0 14.6 3.26 3.95 3.02
+  carriers +2, ceiling none, theta 5, sci 15%, robin            3976    3967   3607-4315    13.8   100% @49 100.4  55.0 14.6 3.26 3.95 3.02
+  carriers +4, ceiling 45, theta 5, sci 15%, robin              3971    3960   3604-4316    13.8   100% @38  99.9  54.9 14.6 3.27 3.96 3.03
+  carriers +1, ceiling 45, theta 5, sci 15%, robin              3970    3974   3617-4309    13.8   100% @63 100.4  55.4 14.7 3.27 3.96 3.02
+  carriers +2, ceiling 45, theta 5, sci 15%, B3 T2 M3 B         3937    3943   3588-4277    13.8   100% @49 100.4  54.9 14.7 3.00 5.16 2.01
+  carriers +2, ceiling 45, theta 5, sci 15%, M2 T2 M            3935    3922   3578-4275    13.8   100% @49  88.6  56.0 12.9 4.03 1.43 2.01
+  carriers +2, ceiling 45, theta 5, sci 15%, T2 B3 M3 B         3929    3928   3587-4262    13.8   100% @49 101.5  57.8 14.9 3.00 5.13 2.01
+  carriers +2, ceiling 45, theta 5, sci 15%, M2 B3 T2 M3 B      3919    3923   3575-4252    13.8   100% @49  98.7  54.4 14.4 3.00 5.08 2.01
+  carriers +2, ceiling 45, theta 5, sci 30%, robin              3892    3891   3551-4220    13.8   100% @49  95.3  55.5 25.9 4.02 4.53 3.81
+  carriers +2, ceiling 45, theta 5, sci 15%, M                  3831    3817   3476-4159    13.8   100% @49  84.3  54.2 12.3 4.06 1.43 1.41
+  carriers +2, ceiling 45, theta 5, sci 5%, robin               3822    3818   3460-4160    13.8   100% @49 100.7  55.4  4.6 2.58 2.99 2.17
+  carriers +2, ceiling 45, theta 5, sci 15%, X2 B3 M3 B         3821    3826   3479-4164    13.8   100% @49  97.7  54.8 14.4 3.00 5.19 1.72
+  carriers +2, ceiling 45, theta 5, sci 5%, M2 T2 M             3820    3814   3467-4153    13.8   100% @49  93.7  55.5  4.1 3.00 1.43 2.01
+  carriers +3, ceiling 45, theta 5, sci 5%, robin               3812    3801   3446-4152    13.8   100% @42 100.3  55.0  4.5 2.57 2.99 2.16
+  carriers +2, ceiling 45, theta 2.5, sci 15%, robin            3811    3802   3460-4132    13.8   100% @49  85.8  28.3 11.9 3.12 3.77 2.93
+  carriers +2, ceiling 60, theta 5, sci 5%, robin               3809    3799   3453-4140    13.8   100% @49 100.2  54.7  4.6 2.57 2.99 2.16
+  carriers +2, ceiling 30, theta 5, sci 5%, robin               3800    3793   3427-4145    13.8   100% @49 102.3  57.4  4.7 2.64 3.01 2.21
+  carriers +4, ceiling 45, theta 5, sci 5%, robin               3784    3771   3418-4123    13.8   100% @38  99.7  54.7  4.5 2.56 2.98 2.15
+  carriers +2, ceiling 90, theta 5, sci 5%, robin               3783    3765   3416-4110    13.8   100% @49 100.2  54.7  4.6 2.57 2.99 2.16
+  carriers +2, ceiling none, theta 5, sci 5%, robin             3781    3764   3413-4110    13.8   100% @49 100.2  54.7  4.6 2.57 2.99 2.16
+  carriers +2, ceiling 45, theta 5, sci 5%, M                   3778    3773   3425-4107    13.8   100% @49  90.2  55.1  4.0 3.10 1.43 1.41
+  carriers +2, ceiling 45, theta 5, sci 15%, B4 M3 T3 B         3775    3780   3419-4111    13.8   100% @49 100.7  54.7 14.9 3.00 4.63 2.94
+  carriers +1, ceiling 45, theta 5, sci 5%, robin               3768    3766   3418-4094    13.8   100% @63 100.5  55.3  4.6 2.60 2.99 2.17
+  carriers +2, ceiling 45, theta 5, sci 5%, M2 B3 T2 M3 B       3748    3741   3396-4076    13.8   100% @49  98.6  55.1  4.6 2.58 3.15 1.97
+  carriers +2, ceiling 45, theta 5, sci 5%, B3 M                3705    3707   3335-4053    13.8   100% @49  98.7  55.3  4.5 2.74 3.01 1.41
+  carriers +2, ceiling 45, theta 5, sci 5%, M2 T2 B             3696    3691   3381-4006    13.8   100% @49  99.6  55.5  4.7 2.01 3.47 2.01
+  carriers +2, ceiling 45, theta 5, sci 15%, H3 M               3684    3670   3335-4006    14.0   100% @50  84.7  54.6 12.4 3.94 1.43 1.41
+  carriers +2, ceiling 45, theta 5, sci 5%, B3 T2 M3 B          3673    3664   3299-4031    13.8   100% @49 101.2  55.4  4.6 2.56 3.19 2.00
+  carriers +2, ceiling 45, theta 5, sci 5%, T2 B3 M3 B          3663    3651   3299-3999    13.8   100% @49 102.4  57.8  4.7 2.53 3.16 2.01
+  carriers +2, ceiling 45, theta 5, sci 0%, robin               3655    3649   3349-3966    13.8   100% @49  98.2  55.3  2.0 2.01 2.73 2.00
+  carriers +2, ceiling 45, theta 5, sci 5%, M2 B                3650    3647   3333-3962    13.8   100% @49  97.6  55.1  4.7 2.01 3.73 1.41
+  carriers +2, ceiling 45, theta 5, sci 15%, M2 T2 B            3645    3648   3355-3940    13.8   100% @49 101.2  56.0 14.9 2.01 5.58 2.01
+  carriers +2, ceiling 60, theta 5, sci 5%, M2 B                3639    3632   3331-3938    13.8   100% @49  97.1  54.4  4.6 2.01 3.71 1.41
+  carriers +2, ceiling 45, theta 5, sci 5%, X2 B3 M3 B          3625    3619   3270-3965    13.8   100% @49  98.6  55.5  4.6 2.64 3.26 1.70
+  carriers +2, ceiling 45, theta 5, sci 10%, M2 B               3625    3623   3321-3918    13.8   100% @49  98.1  54.6 10.9 2.01 5.00 1.41
+  carriers +1, ceiling 60, theta 5, sci 5%, M2 B                3622    3615   3329-3919    13.8   100% @63  96.7  54.2  4.6 2.01 3.69 1.41
+  carriers +3, ceiling 60, theta 5, sci 5%, M2 B                3622    3614   3320-3920    13.8   100% @42  96.9  54.2  4.6 2.01 3.70 1.41
+  carriers +2, ceiling 45, theta 5, sci 0%, M2 B                3613    3612   3307-3915    13.8   100% @49  95.3  55.2  2.0 2.01 3.01 1.41
+  carriers +2, ceiling 90, theta 5, sci 5%, M2 B                3610    3602   3301-3906    13.8   100% @49  97.1  54.3  4.6 2.01 3.71 1.41
+  carriers +2, ceiling none, theta 5, sci 5%, M2 B              3608    3601   3296-3905    13.8   100% @49  97.1  54.3  4.6 2.01 3.71 1.41
+  carriers +2, ceiling 30, theta 5, sci 5%, M2 B                3605    3600   3283-3924    13.8   100% @49  99.3  57.3  4.8 2.01 3.84 1.41
+  carriers +4, ceiling 60, theta 5, sci 5%, M2 B                3594    3586   3290-3893    13.8   100% @38  96.4  54.1  4.6 2.01 3.70 1.41
+  carriers +2, ceiling 45, theta 2.5, sci 5%, robin             3583    3574   3257-3892    13.8   100% @49  85.2  28.2  3.5 2.35 2.93 2.04
+  carriers +2, ceiling 45, theta 5, sci 15%, M2 B               3573    3577   3275-3870    13.8   100% @49  97.9  54.3 14.4 2.01 5.71 1.41
+  carriers +2, ceiling 45, theta 5, sci 5%, H3 M                3541    3532   3194-3853    13.9   100% @49  90.6  55.3  4.0 2.80 1.43 1.41
+  carriers +0, ceiling 45, theta 5, sci 15%, robin              3524    3511   3203-3826    13.8  100% @105  96.1  50.8 16.2 3.48 3.98 3.05
+  carriers +2, ceiling 45, theta 2.5, sci 5%, M2 B              3502    3492   3189-3809    13.8   100% @49  82.9  28.2  3.5 2.01 3.41 1.41
+  carriers +2, ceiling 45, theta 5, sci 20%, M2 B               3485    3485   3205-3763    13.8   100% @49  96.7  54.0 18.5 2.01 6.42 1.41
+  carriers +2, ceiling 45, theta 10, sci 15%, robin             3484    3470   3172-3783    13.8   100% @49 109.6  89.3 18.6 3.64 4.01 3.13
+  carriers +2, ceiling 45, theta 5, sci 5%, B4 M3 T3 B          3467    3463   3129-3782    13.8   100% @49 100.2  55.3  4.7 2.08 3.82 1.53
+  carriers +2, ceiling 45, theta 10, sci 5%, robin              3371    3364   3048-3676    13.8   100% @49 110.8  88.7  6.4 2.75 3.12 2.40
+  carriers +2, ceiling 45, theta 5, sci 5%, B                   3366    3353   3068-3652    13.8   100% @49 100.1  55.3  4.8 1.43 4.04 1.41
+  carriers +0, ceiling 60, theta 5, sci 5%, M2 B                3351    3353   3058-3639    13.8  100% @105  92.9  49.2  4.8 2.01 3.70 1.41
+  carriers +0, ceiling 45, theta 5, sci 5%, robin               3343    3330   3030-3638    13.8  100% @105  97.0  50.0  5.7 2.77 3.06 2.34
+  carriers +2, ceiling 45, theta 5, sci 5%, T                   3309    3293   3015-3590    13.8   100% @49  98.4  57.8  4.3 1.43 1.43 3.14
+  carriers +2, ceiling 45, theta 5, sci 30%, M2 B               3267    3263   3016-3520    13.8   100% @49  92.8  53.2 25.3 2.01 7.44 1.41
+  carriers +2, ceiling 45, theta 5, sci 15%, B                  3267    3254   2981-3544    13.8   100% @49  99.9  54.7 14.8 1.43 6.01 1.41
+  carriers +2, ceiling 45, theta 0, sci 15%, robin              3245    3246   3002-3494    13.8   100% @49  67.9   5.0  6.4 2.97 3.29 2.71
+  carriers +2, ceiling 45, theta 5, sci 15%, T                  3152    3134   2868-3420    13.8   100% @49  95.8  57.8 13.8 1.43 1.43 4.14
+  carriers +2, ceiling 45, theta 5, sci 5%, none                3132    3118   2858-3404    13.8   100% @49  90.2  55.1  4.0 1.43 1.43 1.41
+  carriers +2, ceiling 45, theta 10, sci 5%, M2 B               3115    3105   2836-3371    13.8   100% @49 106.5  86.3  6.2 2.01 4.06 1.41
+  carriers +2, ceiling 45, theta 15, sci 15%, robin             3058    3061   2807-3320    13.8   100% @49 109.5 106.3 20.0 3.72 4.02 3.17
+  carriers +2, ceiling 45, theta 0, sci 5%, robin               3031    3027   2807-3255    13.8   100% @49  65.4   5.0  3.0 2.25 2.92 2.02
+  carriers +2, ceiling 45, theta 0, sci 5%, M2 B                2978    2969   2754-3200    13.8   100% @49  63.8   5.0  2.9 2.01 3.28 1.41
+  carriers +2, ceiling 45, theta 15, sci 5%, robin              2950    2959   2670-3215    13.8   100% @49 111.1 107.4  7.9 2.82 3.19 2.52
+  carriers +2, ceiling 45, theta 5, sci 15%, none               2911    2891   2657-3160    13.8   100% @49  84.3  54.2 12.3 1.43 1.43 1.41
+  carriers +0, ceiling none, theta 0, sci 0%, M                 2785    2774   2597-2961    13.8  100% @105  55.5   5.0  2.0 3.00 1.43 1.41
+  carriers +2, ceiling 45, theta 15, sci 5%, M2 B               2736    2726   2493-2968    13.8   100% @49 106.5 102.2  7.3 2.01 4.20 1.41
+  carriers +2, ceiling 45, theta 20, sci 15%, robin             2718    2717   2440-2986    13.8   100% @49 108.0 117.8 20.8 3.75 4.03 3.18
+  carriers +2, ceiling 45, theta 20, sci 5%, robin              2594    2567   2314-2843    13.8   100% @49 109.3 120.7  8.8 2.86 3.21 2.60
+  carriers +2, ceiling 45, theta 20, sci 5%, M2 B               2370    2349   2158-2553    13.8   100% @49 104.6 116.0  8.3 2.01 4.30 1.41
+
+=== horizon: cycle 20 - 78 strategies in 341s ===
+Ships produced by cycle 20:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +0, ceiling none, theta 0, sci 0%, M                 8038    8025   7454-8606    13.8  100% @106  76.8   5.0  2.0 3.44 2.00 1.87
+  carriers +2, ceiling 30, theta 5, sci 20%, robin             18505   18420  16208-20637   13.8   100% @49 210.5 121.9 46.2 6.23 6.71 5.87
+
+carriers, the other four at the optimum:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +0, ceiling 30, theta 5, sci 20%, robin             17900   17832  15859-19839   13.8  100% @106 207.2 119.9 45.3 6.15 6.64 5.80
+  carriers +1, ceiling 30, theta 5, sci 20%, robin             18450   18354  16201-20570   13.8   100% @63 210.2 121.4 46.1 6.22 6.70 5.86
+  carriers +2, ceiling 30, theta 5, sci 20%, robin             18505   18420  16208-20637   13.8   100% @49 210.5 121.9 46.2 6.23 6.71 5.87
+  carriers +3, ceiling 30, theta 5, sci 20%, robin             18442   18342  16121-20562   13.8   100% @42 210.1 121.8 46.1 6.23 6.71 5.87
+  carriers +4, ceiling 30, theta 5, sci 20%, robin             18343   18244  16030-20475   13.8   100% @38 209.5 121.4 45.9 6.22 6.70 5.86
+
+ceiling, the other four at the optimum:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +2, ceiling 30, theta 5, sci 20%, robin             18505   18420  16208-20637   13.8   100% @49 210.5 121.9 46.2 6.23 6.71 5.87
+  carriers +2, ceiling 45, theta 5, sci 20%, robin             18504   18420  16206-20634   13.8   100% @49 210.5 121.9 46.2 6.23 6.71 5.87
+  carriers +2, ceiling 60, theta 5, sci 20%, robin             18504   18420  16206-20634   13.8   100% @49 210.5 121.9 46.2 6.23 6.71 5.87
+  carriers +2, ceiling 90, theta 5, sci 20%, robin             18504   18420  16206-20634   13.8   100% @49 210.5 121.9 46.2 6.23 6.71 5.87
+  carriers +2, ceiling none, theta 5, sci 20%, robin           18504   18420  16206-20634   13.8   100% @49 210.5 121.9 46.2 6.23 6.71 5.87
+
+theta, the other four at the optimum:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +2, ceiling 30, theta 0, sci 20%, robin             10923   10946  10021-11837   13.8   100% @49 105.7   5.0 18.3 4.78 5.24 4.41
+  carriers +2, ceiling 30, theta 2.5, sci 20%, robin           17744   17662  15605-19765   13.8   100% @49 179.3  68.2 35.7 5.78 6.34 5.48
+  carriers +2, ceiling 30, theta 5, sci 20%, robin             18505   18420  16208-20637   13.8   100% @49 210.5 121.9 46.2 6.23 6.71 5.87
+  carriers +2, ceiling 30, theta 10, sci 20%, robin            15916   15809  14041-17661   13.8   100% @49 226.4 194.9 56.0 6.53 6.96 6.09
+  carriers +2, ceiling 30, theta 15, sci 20%, robin            13673   13694  12073-15190   13.8   100% @49 225.0 234.0 59.7 6.59 7.03 6.15
+  carriers +2, ceiling 30, theta 20, sci 20%, robin            11692   11588  10450-12776   13.8   100% @49 219.3 265.0 62.0 6.62 7.07 6.19
+
+science, the other four at the optimum:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +2, ceiling 30, theta 5, sci 0%, robin              13780   13727  12386-15176   13.8   100% @49 191.1 113.9  2.0 3.00 3.15 2.66
+  carriers +2, ceiling 30, theta 5, sci 5%, robin              16240   16209  14060-18269   13.8   100% @49 205.4 118.1 15.4 4.40 4.71 3.89
+  carriers +2, ceiling 30, theta 5, sci 10%, robin             17705   17558  15487-19784   13.8   100% @49 211.3 119.1 26.6 5.22 5.65 4.87
+  carriers +2, ceiling 30, theta 5, sci 15%, robin             18300   18179  16034-20438   13.8   100% @49 211.7 120.1 37.1 5.80 6.24 5.44
+  carriers +2, ceiling 30, theta 5, sci 20%, robin             18505   18420  16208-20637   13.8   100% @49 210.5 121.9 46.2 6.23 6.71 5.87
+  carriers +2, ceiling 30, theta 5, sci 30%, robin             18108   17978  15902-20171   13.8   100% @49 201.9 121.6 61.4 6.87 7.35 6.47
+
+order, the other four at the optimum:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +2, ceiling 30, theta 5, sci 20%, none               9610    9537   8628-10580   13.8   100% @49 155.1 105.5 31.7 1.86 2.00 1.87
+  carriers +2, ceiling 30, theta 5, sci 20%, M                 15676   15601  13818-17423   13.8   100% @49 155.1 105.5 31.7 7.19 2.00 1.87
+  carriers +2, ceiling 30, theta 5, sci 20%, B                 12007   11887  10727-13255   13.8   100% @49 198.9 108.5 43.1 1.86 13.58 1.87
+  carriers +2, ceiling 30, theta 5, sci 20%, T                 11542   11425  10237-12741   13.8   100% @49 203.2 130.3 44.8 1.86 2.00 7.84
+  carriers +2, ceiling 30, theta 5, sci 20%, H3 M              15605   15532  13729-17322   14.0   100% @50 156.2 106.4 32.0 7.13 2.00 1.87
+  carriers +2, ceiling 30, theta 5, sci 20%, M2 B              12640   12566  11367-13868   13.8   100% @49 196.9 107.8 42.6 2.17 13.40 1.87
+  carriers +2, ceiling 30, theta 5, sci 20%, M2 T2 M           16515   16418  14614-18316   13.8   100% @49 163.5 113.4 34.1 7.33 2.00 2.16
+  carriers +2, ceiling 30, theta 5, sci 20%, B3 M              17366   17301  15369-19246   13.8   100% @49 167.6 108.2 34.8 7.33 3.16 1.87
+  carriers +2, ceiling 30, theta 5, sci 20%, M2 T2 B           13058   13013  11700-14316   13.8   100% @49 205.7 115.5 45.0 2.17 13.68 2.16
+  carriers +2, ceiling 30, theta 5, sci 20%, T2 B3 M3 B        14732   14677  13213-16171   13.8   100% @49 205.2 116.4 44.9 3.01 13.50 2.17
+  carriers +2, ceiling 30, theta 5, sci 20%, B3 T2 M3 B        14680   14658  13166-16113   13.8   100% @49 204.7 116.1 44.8 3.01 13.47 2.14
+  carriers +2, ceiling 30, theta 5, sci 20%, M2 B3 T2 M3 B     14503   14486  13005-15913   13.8   100% @49 203.1 115.1 44.4 3.01 13.38 2.14
+  carriers +2, ceiling 30, theta 5, sci 20%, B4 M3 T3 B        15023   15031  13508-16489   13.8   100% @49 211.7 115.6 46.5 3.00 13.40 3.01
+  carriers +2, ceiling 30, theta 5, sci 20%, X2 B3 M3 B        14326   14295  12859-15767   13.8   100% @49 199.8 110.6 43.5 3.04 13.31 2.23
+  carriers +2, ceiling 30, theta 5, sci 20%, robin             18505   18420  16208-20637   13.8   100% @49 210.5 121.9 46.2 6.23 6.71 5.87
+
+optimum spent economy 4560 (15%), industry 20503 (68%), science 4906 (16%), carriers 50 (0%)
+  cycle   ships   ind  econ  sci  stars  unspent
+      1      39   7.3  44.6  5.3   14.0        7
+      2      84   8.4  62.8  6.9   18.1        7
+      3     142   9.5  80.3  8.9   19.5        8
+      5     285  14.1 112.4 13.5   19.8       11
+     10    2557 103.9 121.9 25.9   19.8       52
+     15    8716 161.5 121.9 36.6   19.8       71
+     20   18505 210.5 121.9 46.2   19.8       85
+
+Everything evaluated at cycle 20, ranked:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +2, ceiling 30, theta 5, sci 20%, robin             18505   18420  16208-20637   13.8   100% @49 210.5 121.9 46.2 6.23 6.71 5.87
+  carriers +2, ceiling none, theta 5, sci 20%, robin           18504   18420  16206-20634   13.8   100% @49 210.5 121.9 46.2 6.23 6.71 5.87
+  carriers +2, ceiling 90, theta 5, sci 20%, robin             18504   18420  16206-20634   13.8   100% @49 210.5 121.9 46.2 6.23 6.71 5.87
+  carriers +2, ceiling 60, theta 5, sci 20%, robin             18504   18420  16206-20634   13.8   100% @49 210.5 121.9 46.2 6.23 6.71 5.87
+  carriers +2, ceiling 45, theta 5, sci 20%, robin             18504   18420  16206-20634   13.8   100% @49 210.5 121.9 46.2 6.23 6.71 5.87
+  carriers +1, ceiling 30, theta 5, sci 20%, robin             18450   18354  16201-20570   13.8   100% @63 210.2 121.4 46.1 6.22 6.70 5.86
+  carriers +3, ceiling 30, theta 5, sci 20%, robin             18442   18342  16121-20562   13.8   100% @42 210.1 121.8 46.1 6.23 6.71 5.87
+  carriers +4, ceiling 30, theta 5, sci 20%, robin             18343   18244  16030-20475   13.8   100% @38 209.5 121.4 45.9 6.22 6.70 5.86
+  carriers +2, ceiling 30, theta 5, sci 15%, robin             18300   18179  16034-20438   13.8   100% @49 211.7 120.1 37.1 5.80 6.24 5.44
+  carriers +2, ceiling 30, theta 5, sci 30%, robin             18108   17978  15902-20171   13.8   100% @49 201.9 121.6 61.4 6.87 7.35 6.47
+  carriers +0, ceiling 30, theta 5, sci 20%, robin             17900   17832  15859-19839   13.8  100% @106 207.2 119.9 45.3 6.15 6.64 5.80
+  carriers +2, ceiling 30, theta 2.5, sci 20%, robin           17744   17662  15605-19765   13.8   100% @49 179.3  68.2 35.7 5.78 6.34 5.48
+  carriers +2, ceiling 30, theta 5, sci 10%, robin             17705   17558  15487-19784   13.8   100% @49 211.3 119.1 26.6 5.22 5.65 4.87
+  carriers +2, ceiling 45, theta 5, sci 10%, robin             17705   17558  15487-19784   13.8   100% @49 211.3 119.1 26.6 5.22 5.65 4.87
+  carriers +2, ceiling none, theta 5, sci 10%, robin           17705   17558  15487-19784   13.8   100% @49 211.3 119.1 26.6 5.22 5.65 4.87
+  carriers +2, ceiling 60, theta 5, sci 10%, robin             17705   17558  15487-19784   13.8   100% @49 211.3 119.1 26.6 5.22 5.65 4.87
+  carriers +2, ceiling 90, theta 5, sci 10%, robin             17705   17558  15487-19784   13.8   100% @49 211.3 119.1 26.6 5.22 5.65 4.87
+  carriers +3, ceiling 30, theta 5, sci 10%, robin             17660   17503  15421-19723   13.8   100% @42 211.0 119.0 26.5 5.23 5.64 4.87
+  carriers +1, ceiling 30, theta 5, sci 10%, robin             17632   17508  15456-19673   13.8   100% @63 211.0 118.9 26.4 5.22 5.63 4.84
+  carriers +4, ceiling 30, theta 5, sci 10%, robin             17564   17390  15318-19623   13.8   100% @38 210.3 118.7 26.4 5.22 5.63 4.87
+  carriers +2, ceiling 30, theta 5, sci 20%, B3 M              17366   17301  15369-19246   13.8   100% @49 167.6 108.2 34.8 7.33 3.16 1.87
+  carriers +2, ceiling 30, theta 5, sci 10%, B3 M              17176   17039  15161-19052   13.8   100% @49 178.8 110.5 22.0 6.14 3.15 1.87
+  carriers +0, ceiling 30, theta 5, sci 10%, robin             17040   16950  15049-18895   13.8  100% @106 208.2 118.2 26.1 5.17 5.57 4.77
+  carriers +2, ceiling 30, theta 2.5, sci 10%, robin           16706   16663  14693-18627   13.8   100% @49 177.7  67.4 21.1 4.89 5.33 4.62
+  carriers +2, ceiling 30, theta 5, sci 10%, M2 T2 M           16573   16427  14586-18476   13.8   100% @49 175.3 116.3 21.6 6.15 2.00 2.15
+  carriers +2, ceiling 30, theta 5, sci 20%, M2 T2 M           16515   16418  14614-18316   13.8   100% @49 163.5 113.4 34.1 7.33 2.00 2.16
+  carriers +2, ceiling 30, theta 5, sci 5%, robin              16240   16209  14060-18269   13.8   100% @49 205.4 118.1 15.4 4.40 4.71 3.89
+  carriers +2, ceiling 30, theta 10, sci 20%, robin            15916   15809  14041-17661   13.8   100% @49 226.4 194.9 56.0 6.53 6.96 6.09
+  carriers +2, ceiling 30, theta 5, sci 10%, M                 15822   15731  13944-17572   13.8   100% @49 166.3 108.3 20.2 6.07 2.00 1.87
+  carriers +2, ceiling 30, theta 5, sci 10%, H3 M              15678   15555  13823-17393   14.0   100% @50 167.5 109.2 20.4 6.00 2.00 1.87
+  carriers +2, ceiling 30, theta 5, sci 20%, M                 15676   15601  13818-17423   13.8   100% @49 155.1 105.5 31.7 7.19 2.00 1.87
+  carriers +2, ceiling 30, theta 5, sci 20%, H3 M              15605   15532  13729-17322   14.0   100% @50 156.2 106.4 32.0 7.13 2.00 1.87
+  carriers +2, ceiling 30, theta 10, sci 10%, robin            15579   15351  13582-17378   13.8   100% @49 230.8 193.0 34.1 5.55 5.94 5.08
+  carriers +2, ceiling 30, theta 5, sci 10%, B4 M3 T3 B        15338   15315  13693-16885   13.8   100% @49 210.4 111.5 26.2 3.00 10.00 3.00
+  carriers +2, ceiling 30, theta 5, sci 10%, T2 B3 M3 B        15253   15204  13678-16791   13.8   100% @49 208.3 119.0 26.0 3.00 10.27 2.17
+  carriers +2, ceiling 30, theta 5, sci 10%, B3 T2 M3 B        15199   15167  13628-16729   13.8   100% @49 207.6 118.2 26.0 3.00 10.28 2.13
+  carriers +2, ceiling 30, theta 5, sci 20%, B4 M3 T3 B        15023   15031  13508-16489   13.8   100% @49 211.7 115.6 46.5 3.00 13.40 3.01
+  carriers +2, ceiling 30, theta 5, sci 10%, M2 B3 T2 M3 B     14973   14944  13443-16494   13.8   100% @49 205.0 115.9 25.6 3.00 10.18 2.13
+  carriers +2, ceiling 30, theta 5, sci 10%, X2 B3 M3 B        14843   14838  13283-16365   13.8   100% @49 202.7 112.7 25.3 3.03 10.24 2.22
+  carriers +2, ceiling 30, theta 5, sci 20%, T2 B3 M3 B        14732   14677  13213-16171   13.8   100% @49 205.2 116.4 44.9 3.01 13.50 2.17
+  carriers +2, ceiling 30, theta 5, sci 20%, B3 T2 M3 B        14680   14658  13166-16113   13.8   100% @49 204.7 116.1 44.8 3.01 13.47 2.14
+  carriers +2, ceiling 30, theta 5, sci 20%, M2 B3 T2 M3 B     14503   14486  13005-15913   13.8   100% @49 203.1 115.1 44.4 3.01 13.38 2.14
+  carriers +2, ceiling 30, theta 5, sci 20%, X2 B3 M3 B        14326   14295  12859-15767   13.8   100% @49 199.8 110.6 43.5 3.04 13.31 2.23
+  carriers +2, ceiling 30, theta 5, sci 0%, robin              13780   13727  12386-15176   13.8   100% @49 191.1 113.9  2.0 3.00 3.15 2.66
+  carriers +2, ceiling 30, theta 15, sci 20%, robin            13673   13694  12073-15190   13.8   100% @49 225.0 234.0 59.7 6.59 7.03 6.15
+  carriers +2, ceiling 30, theta 5, sci 10%, M2 T2 B           13496   13437  12078-14845   13.8   100% @49 208.6 117.6 26.1 2.16 10.54 2.15
+  carriers +2, ceiling 30, theta 15, sci 10%, robin            13364   13201  11695-14907   13.8   100% @49 230.9 235.8 36.9 5.62 6.03 5.16
+  carriers +2, ceiling 30, theta 5, sci 10%, M2 B              13107   13079  11757-14402   13.8   100% @49 199.8 109.7 24.8 2.16 10.39 1.87
+  carriers +2, ceiling 30, theta 5, sci 20%, M2 T2 B           13058   13013  11700-14316   13.8   100% @49 205.7 115.5 45.0 2.17 13.68 2.16
+  carriers +2, ceiling 30, theta 5, sci 5%, M2 B               13016   12967  11642-14287   13.8   100% @49 195.5 110.3 14.1 2.15 7.79 1.87
+  carriers +2, ceiling 60, theta 5, sci 5%, M2 B               13015   12967  11641-14287   13.8   100% @49 195.5 110.3 14.1 2.15 7.79 1.87
+  carriers +2, ceiling 90, theta 5, sci 5%, M2 B               13015   12967  11641-14287   13.8   100% @49 195.5 110.3 14.1 2.15 7.79 1.87
+  carriers +2, ceiling 45, theta 5, sci 5%, M2 B               13015   12967  11641-14287   13.8   100% @49 195.5 110.3 14.1 2.15 7.79 1.87
+  carriers +2, ceiling none, theta 5, sci 5%, M2 B             13015   12967  11641-14287   13.8   100% @49 195.5 110.3 14.1 2.15 7.79 1.87
+  carriers +1, ceiling 60, theta 5, sci 5%, M2 B               12986   12938  11646-14250   13.8   100% @63 195.3 110.2 14.1 2.15 7.76 1.87
+  carriers +3, ceiling 60, theta 5, sci 5%, M2 B               12978   12932  11607-14254   13.8   100% @42 195.1 110.2 14.0 2.15 7.78 1.87
+  carriers +2, ceiling 30, theta 2.5, sci 5%, M2 B             12955   12922  11587-14249   13.8   100% @49 168.6  65.5  7.3 2.16 6.34 1.87
+  carriers +2, ceiling 30, theta 5, sci 15%, M2 B              12919   12853  11630-14134   13.8   100% @49 199.3 108.9 34.3 2.16 12.05 1.87
+  carriers +4, ceiling 60, theta 5, sci 5%, M2 B               12915   12855  11537-14200   13.8   100% @38 194.5 110.0 14.0 2.15 7.76 1.87
+  carriers +0, ceiling 60, theta 5, sci 5%, M2 B               12662   12629  11416-13837   13.8  100% @106 193.2 110.6 13.9 2.15 7.64 1.87
+  carriers +2, ceiling 30, theta 5, sci 20%, M2 B              12640   12566  11367-13868   13.8   100% @49 196.9 107.8 42.6 2.17 13.40 1.87
+  carriers +2, ceiling 30, theta 5, sci 0%, M2 B               12635   12569  11324-13911   13.8   100% @49 186.1 110.5  2.0 2.15 4.19 1.87
+  carriers +2, ceiling 30, theta 5, sci 10%, B                 12487   12366  11139-13817   13.8   100% @49 202.2 110.5 25.1 1.86 10.55 1.87
+  carriers +2, ceiling 30, theta 5, sci 10%, T                 12297   12213  10929-13623   13.8   100% @49 208.0 127.7 26.5 1.86 2.00 6.50
+  carriers +2, ceiling 30, theta 5, sci 20%, B                 12007   11887  10727-13255   13.8   100% @49 198.9 108.5 43.1 1.86 13.58 1.87
+  carriers +2, ceiling 30, theta 5, sci 30%, M2 B              11840   11801  10689-12936   13.8   100% @49 188.6 105.5 56.5 2.17 15.40 1.87
+  carriers +2, ceiling 30, theta 20, sci 20%, robin            11692   11588  10450-12776   13.8   100% @49 219.3 265.0 62.0 6.62 7.07 6.19
+  carriers +2, ceiling 30, theta 20, sci 10%, robin            11664   11605  10272-12982   13.8   100% @49 226.3 265.1 38.5 5.65 6.07 5.20
+  carriers +2, ceiling 30, theta 5, sci 20%, T                 11542   11425  10237-12741   13.8   100% @49 203.2 130.3 44.8 1.86 2.00 7.84
+  carriers +2, ceiling 30, theta 10, sci 5%, M2 B              11243   11203  10042-12374   13.8   100% @49 210.9 172.2 18.3 2.15 8.63 1.87
+  carriers +2, ceiling 30, theta 0, sci 20%, robin             10923   10946  10021-11837   13.8   100% @49 105.7   5.0 18.3 4.78 5.24 4.41
+  carriers +2, ceiling 30, theta 5, sci 10%, none              10526   10403   9368-11664   13.8   100% @49 166.3 108.3 20.2 1.86 2.00 1.87
+  carriers +2, ceiling 30, theta 0, sci 10%, robin             10297   10307   9418-11175   13.8   100% @49 104.5   5.0  6.2 3.90 4.29 3.53
+  carriers +2, ceiling 30, theta 15, sci 5%, M2 B               9655    9640   8634-10606   13.8   100% @49 211.1 210.1 19.5 2.15 8.78 1.87
+  carriers +2, ceiling 30, theta 5, sci 20%, none               9610    9537   8628-10580   13.8   100% @49 155.1 105.5 31.7 1.86 2.00 1.87
+  carriers +2, ceiling 30, theta 0, sci 5%, M2 B                8732    8734   8031-9435    13.8   100% @49 103.9   5.0  4.0 2.15 5.62 1.87
+  carriers +2, ceiling 30, theta 20, sci 5%, M2 B               8394    8372   7595-9159    13.8   100% @49 207.0 237.7 20.3 2.15 8.86 1.87
+  carriers +0, ceiling none, theta 0, sci 0%, M                 8038    8025   7454-8606    13.8  100% @106  76.8   5.0  2.0 3.44 2.00 1.87
+
+=== each optimum played for 20 cycles, planning for its own horizon ===
+  planned for    ships c5  ships c10  ships c15  ships c20   ind  econ  sci manu bank terr
+  cycle 5            1232       3431       6425      10202 119.1  20.5  3.7 2.15 4.94 1.87
+  cycle 10            983       4013       9137      16441 167.6  55.3 25.2 5.14 5.71 4.95
+  cycle 20            285       2557       8716      18505 210.5 121.9 46.2 6.23 6.71 5.87
+
+wrote figures/ship-opening-axes-c5.svg, figures/ship-opening-axes-c10.svg, figures/ship-opening-axes-c20.svg, figures/ship-opening-horizons.svg

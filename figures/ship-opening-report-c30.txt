@@ -1,0 +1,75 @@
+100 maps, 3200 seats, built in 6.3s
+cell size: mean 20.0 stars, range 9-32 (6 of them held at tick 0)
+
+=== horizon: cycle 30 - 78 strategies in 543s ===
+Ships produced by cycle 30:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +0, ceiling none, theta 0, sci 0%, M                15693   15665  14430-16896   13.8  100% @106  97.8   5.0  2.0 4.02 2.58 2.30
+  carriers +2, ceiling 30, theta 5, sci 20%, robin             51496   50891  44109-58258   13.8   100% @49 345.1 202.4 80.6 8.64 9.09 8.21
+
+carriers, the other four at the optimum:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +0, ceiling 30, theta 5, sci 20%, robin             50276   49825  43479-56706   13.8  100% @106 340.9 199.4 79.4 8.57 9.01 8.13
+  carriers +1, ceiling 30, theta 5, sci 20%, robin             51381   50789  44102-58129   13.8   100% @63 344.7 201.9 80.5 8.63 9.08 8.20
+  carriers +2, ceiling 30, theta 5, sci 20%, robin             51496   50891  44109-58258   13.8   100% @49 345.1 202.4 80.6 8.64 9.09 8.21
+  carriers +3, ceiling 30, theta 5, sci 20%, robin             51361   50682  43986-58150   13.8   100% @42 344.6 202.1 80.4 8.64 9.09 8.20
+  carriers +4, ceiling 30, theta 5, sci 20%, robin             51141   50542  43736-57835   13.8   100% @38 343.8 201.7 80.2 8.63 9.07 8.19
+
+ceiling, the other four at the optimum:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +2, ceiling 30, theta 5, sci 20%, robin             51496   50891  44109-58258   13.8   100% @49 345.1 202.4 80.6 8.64 9.09 8.21
+  carriers +2, ceiling 45, theta 5, sci 20%, robin             51496   50888  44109-58258   13.8   100% @49 345.1 202.4 80.6 8.64 9.09 8.21
+  carriers +2, ceiling 60, theta 5, sci 20%, robin             51496   50888  44109-58258   13.8   100% @49 345.1 202.4 80.6 8.64 9.09 8.21
+  carriers +2, ceiling 90, theta 5, sci 20%, robin             51496   50888  44109-58258   13.8   100% @49 345.1 202.4 80.6 8.64 9.09 8.21
+  carriers +2, ceiling none, theta 5, sci 20%, robin           51496   50888  44109-58258   13.8   100% @49 345.1 202.4 80.6 8.64 9.09 8.21
+
+theta, the other four at the optimum:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +2, ceiling 30, theta 0, sci 20%, robin             23841   23849  21670-25979   13.8   100% @49 143.9   5.0 26.7 6.12 6.60 5.72
+  carriers +2, ceiling 30, theta 2.5, sci 20%, robin           48425   47765  41503-54867   13.8   100% @49 288.5 110.3 61.5 8.01 8.51 7.62
+  carriers +2, ceiling 30, theta 5, sci 20%, robin             51496   50891  44109-58258   13.8   100% @49 345.1 202.4 80.6 8.64 9.09 8.21
+  carriers +2, ceiling 30, theta 10, sci 20%, robin            44746   44431  38281-50624   13.8   100% @49 373.6 322.8 97.4 8.98 9.46 8.55
+  carriers +2, ceiling 30, theta 15, sci 20%, robin            37645   37388  32399-42576   13.8   100% @49 371.4 396.8 104.4 9.07 9.57 8.66
+  carriers +2, ceiling 30, theta 20, sci 20%, robin            32314   32036  28125-36092   13.8   100% @49 361.7 446.4 108.2 9.12 9.61 8.71
+
+science, the other four at the optimum:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +2, ceiling 30, theta 5, sci 0%, robin              31835   31680  28377-35328   13.8   100% @49 293.0 181.2  2.0 3.26 4.05 3.03
+  carriers +2, ceiling 30, theta 5, sci 5%, robin              43025   42815  37159-48421   13.8   100% @49 329.2 189.5 28.3 6.00 6.63 5.75
+  carriers +2, ceiling 30, theta 5, sci 10%, robin             48184   47774  41106-54501   13.8   100% @49 343.4 195.7 47.9 7.28 7.75 6.84
+  carriers +2, ceiling 30, theta 5, sci 15%, robin             50515   50031  43066-57233   13.8   100% @49 346.4 199.6 65.5 8.06 8.51 7.62
+  carriers +2, ceiling 30, theta 5, sci 20%, robin             51496   50891  44109-58258   13.8   100% @49 345.1 202.4 80.6 8.64 9.09 8.21
+  carriers +2, ceiling 30, theta 5, sci 30%, robin             50694   50165  43517-57231   13.8   100% @49 331.9 203.4 105.9 9.44 9.93 9.03
+
+order, the other four at the optimum:
+  strategy                                                      mean  median         q1-q3 claim  cell full   ind  econ  sci manu bank terr
+  carriers +2, ceiling 30, theta 5, sci 20%, none              21491   21225  19152-23885   13.8   100% @49 232.8 161.2 50.8 2.28 2.61 2.31
+  carriers +2, ceiling 30, theta 5, sci 20%, M                 39852   39448  34588-44790   13.8   100% @49 232.8 161.2 50.8 9.66 2.61 2.31
+  carriers +2, ceiling 30, theta 5, sci 20%, B                 28426   28079  25197-31569   13.8   100% @49 311.8 169.1 71.3 2.30 21.12 2.33
+  carriers +2, ceiling 30, theta 5, sci 20%, T                 28243   27821  24842-31540   13.8   100% @49 338.2 219.6 79.9 2.31 2.63 10.87
+  carriers +2, ceiling 30, theta 5, sci 20%, H3 M              39961   39587  34631-44853   14.0   100% @50 234.6 162.6 51.3 9.65 2.61 2.31
+  carriers +2, ceiling 30, theta 5, sci 20%, M2 B              29462   29233  26101-32649   13.8   100% @49 309.6 168.2 70.8 2.55 20.94 2.33
+  carriers +2, ceiling 30, theta 5, sci 20%, M2 T2 M           42111   41746  36575-47330   13.8   100% @49 243.1 170.9 53.9 9.86 2.61 2.53
+  carriers +2, ceiling 30, theta 5, sci 20%, B3 M              43950   43594  38270-49221   13.8   100% @49 247.4 166.5 54.6 9.90 3.57 2.31
+  carriers +2, ceiling 30, theta 5, sci 20%, M2 T2 B           30522   30273  27065-33735   13.8   100% @49 321.8 178.6 74.2 2.55 21.41 2.55
+  carriers +2, ceiling 30, theta 5, sci 20%, T2 B3 M3 B        33675   33547  30020-37145   13.8   100% @49 321.1 178.7 74.0 3.11 21.27 2.56
+  carriers +2, ceiling 30, theta 5, sci 20%, B3 T2 M3 B        33572   33430  29952-37005   13.8   100% @49 320.3 178.5 73.8 3.11 21.24 2.53
+  carriers +2, ceiling 30, theta 5, sci 20%, M2 B3 T2 M3 B     33272   33104  29650-36716   13.8   100% @49 318.6 177.4 73.4 3.11 21.13 2.52
+  carriers +2, ceiling 30, theta 5, sci 20%, B4 M3 T3 B        34719   34622  30899-38348   13.8   100% @49 338.1 190.7 78.8 3.11 21.70 3.11
+  carriers +2, ceiling 30, theta 5, sci 20%, X2 B3 M3 B        33264   33055  29618-36718   13.8   100% @49 316.6 172.7 72.7 3.33 21.05 2.73
+  carriers +2, ceiling 30, theta 5, sci 20%, robin             51496   50891  44109-58258   13.8   100% @49 345.1 202.4 80.6 8.64 9.09 8.21
+
+optimum spent economy 11095 (16%), industry 46358 (67%), science 11724 (17%), carriers 50 (0%)
+  cycle   ships   ind  econ  sci  stars  unspent
+      1      39   7.3  44.6  5.3   14.0        7
+      2      84   8.4  62.8  6.9   18.1        7
+      3     142   9.5  80.3  8.9   19.5        8
+      5     284  11.9 113.4 13.5   19.8        9
+     10     914  35.5 199.7 28.2   19.8       21
+     15    5398 153.9 202.4 43.5   19.8       67
+     20   15544 226.6 202.4 56.7   19.8       88
+     30   51496 345.1 202.4 80.6   19.8      114
+
+=== each optimum played for 30 cycles, planning for its own horizon ===
+  planned for    ships c5  ships c10  ships c15  ships c20  ships c30   ind  econ  sci manu bank terr
+  cycle 30            284        914       5398      15544      51496 345.1 202.4 80.6 8.64 9.09 8.21

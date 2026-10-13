@@ -49,6 +49,11 @@ EXPENSE_MULTIPLIERS = {"cheap": 1, "standard": 2, "expensive": 4,
 # box, so these are the only curves anyone can actually pick.
 SCALING_FACTORS = (0.25, 0.5, 0.75, 1.0)
 
+# constants.research.exponentialGrowthFactors, and the three names are the whole
+# menu here too (GAME_CREATION_OPTIONS.technology.researchCostProgressionGrowthFactor
+# spells each one out as "Soft (x1.25 per level)").
+EXPONENTIAL_GROWTH_FACTORS = {"soft": 1.25, "medium": 1.5, "hard": 1.75}
+
 MAX_LEVEL = 10
 Y_STEP = 500.0
 
@@ -70,6 +75,16 @@ def standard_cost(level: int, base: float) -> float:
     Each level costs one base more than the one before it, forever.
     """
     return level * base
+
+
+def exponential_cost(level: int, base: float, growth: float) -> float:
+    """`progression: "exponential"` - floor(base * growth ** (level - 1)).
+
+    Level 1 costs the flat base, as in every progression; each level after it
+    multiplies the one before by the growth factor. Upstream floors this one and
+    only this one, so the sum of a run of levels is not the closed form.
+    """
+    return math.floor(base * growth ** (level - 1))
 
 
 def cumulative_cost(level: int, base: float, scaling: float) -> float:
