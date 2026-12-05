@@ -8,7 +8,13 @@
   body { margin: 0; font: 14px/1.4 "Segoe UI", system-ui, sans-serif; background: #eceae6; color: #222; }
   main { display: flex; flex-wrap: wrap; gap: 16px; padding: 16px; align-items: flex-start; }
   #grid { flex: 1 1 520px; max-width: 780px; }
-  #grid svg { display: block; width: 100%; height: auto; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+  #grid svg { display: block; width: 100%; height: auto; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.2);
+              touch-action: none; user-select: none; }
+  #grid.linking svg { cursor: crosshair; }
+  #holeList { display: flex; flex-wrap: wrap; gap: 4px; }
+  #holeList button { padding: 2px 8px; font-size: 12px; }
+  .pair { display: flex; gap: 8px; }
+  .pair button { flex: 1; }
   aside { flex: 1 1 220px; max-width: 300px; display: grid; gap: 10px; padding: 12px;
           background: #fff; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
   #where { font-weight: 600; }
@@ -35,8 +41,22 @@
       <div id="used"></div>
     </div>
     <label>Text <textarea id="text" rows="3"></textarea></label>
-    <div class="hint">Enter for a new line. Esc to deselect.</div>
-    <button id="clearHex">Clear hex</button>
+    <div class="hint">Enter for a new line. Esc to deselect. Drag across the grid to select an area;
+      Shift-click to add or remove a hex.</div>
+    <div>
+      <div class="hint">Wormholes</div>
+      <div id="holeList"></div>
+    </div>
+    <div class="pair">
+      <button id="addHole" title="Click this, then the hex at the other end">Add wormhole</button>
+      <button id="addEnd" title="A wormhole here whose other end is not known yet">Add one end</button>
+    </div>
+    <div class="pair">
+      <button id="cutHex" title="Take the selected hexes and their wormholes, ready to paste elsewhere">Cut</button>
+      <button id="copyHex" title="Copy the selected hexes' colour and text">Copy</button>
+      <button id="pasteHex" title="Paste with the top-left hex of the copied block on the selected hex">Paste</button>
+    </div>
+    <button id="clearHex">Clear</button>
     <hr>
     <button id="png">Download PNG</button>
     <button id="open">Open PNG</button>
@@ -45,12 +65,9 @@
   </aside>
 </main>
 <script>
-const COLS = 10, ROWS = 10;
 const R = 40;                        // hex circumradius
 const W = Math.sqrt(3) * R;          // width of a pointy-top hex
 const PAD = 12;
-const SW = Math.ceil(2 * PAD + (COLS + 0.5) * W);
-const SH = Math.ceil(2 * PAD + 2 * R + (ROWS - 1) * 1.5 * R);
 const FONT = 'Segoe UI, Arial, sans-serif';
 const KEY = 'solaris-hexgrid';
 
@@ -58,33 +75,73 @@ const $ = id => document.getElementById(id);
 const measure = document.createElement('canvas').getContext('2d');
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-let cells = load();
-let sel = null;
+// Grid size and orientation come with the saved grid. FLAT grids have flat-topped hexes in
+// columns, every other column set half a hex down; pointy-topped grids have rows, every other row
+// set half a hex right. SHIFT is the parity of the columns (or rows) that are set over. It is
+// stored because adding a column on the left (or a row on top) flips it.
+let FLAT, COLS, ROWS, SHIFT, SW, SH;
+let cells, holes;                    // holes: wormholes as [hexA, hexB] index pairs, a < b, or
+                                     // [hex] when only one end is known
+let picked = new Set();              // selected hexes
+let sel = null;                      // the selected hex when exactly one is, else null
+let linking = null;                  // the hex a new wormhole starts from, while picking its other end
+let clip = null;                     // cut or copied hexes, see take()
+let drag = null;                     // the mouse press on the grid, and its selection box once it moves
+use(load());
 
-function blank() { return Array.from({ length: COLS * ROWS }, () => ({ fill: null, text: '' })); }
+function use(g) {
+  ({ flat: FLAT, cols: COLS, rows: ROWS, shift: SHIFT, cells, holes } = g);
+  SW = Math.ceil(2 * PAD + (FLAT ? 2 * R + (COLS - 1) * 1.5 * R : (COLS + 0.5) * W));
+  SH = Math.ceil(2 * PAD + (FLAT ? (ROWS + 0.5) * W : 2 * R + (ROWS - 1) * 1.5 * R));
+}
+function state() { return { flat: FLAT, cols: COLS, rows: ROWS, shift: SHIFT, cells, holes }; }
+
+function blank(n = COLS * ROWS) { return Array.from({ length: n }, () => ({ fill: null, text: '' })); }
+
+// Accepts { flat, cols, rows, shift, cells, holes }, the older 10x10 { cells, holes }, and the
+// oldest bare cells array. Anything saved before flat grids existed is pointy-topped. Fills are
+// checked because they are written into SVG attributes.
+function parse(d) {
+  const old = Array.isArray(d), c = old ? d : d && d.cells;
+  const cols = old ? 10 : d.cols || 10, rows = old ? 10 : d.rows || 10, shift = old || d.shift !== 0 ? 1 : 0;
+  const flat = !old && d.flat === true;
+  const size = (n, max) => Number.isInteger(n) && n >= 1 && n <= max;
+  if (!Array.isArray(c) || !size(cols, 26) || !size(rows, 99) || c.length !== cols * rows) return null;
+  const ok = i => Number.isInteger(i) && i >= 0 && i < cols * rows;
+  return {
+    flat, cols, rows, shift,
+    cells: c.map(x => ({
+      fill: /^#[0-9a-f]{6}$/i.test(x && x.fill) ? x.fill : null,
+      text: String((x && x.text) || ''),
+    })),
+    holes: (Array.isArray(d.holes) ? d.holes : [])
+      .filter(h => Array.isArray(h) && ok(h[0]) && (h.length === 1 || (ok(h[1]) && h[0] !== h[1])))
+      .map(h => h.slice(0, 2)),
+  };
+}
 
 // Autosave is a convenience only: if storage is unavailable the page still works.
 function load() {
   try {
-    const c = JSON.parse(localStorage.getItem(KEY));
-    if (Array.isArray(c) && c.length === COLS * ROWS) return c;
+    const g = parse(JSON.parse(localStorage.getItem(KEY)));
+    if (g) return g;
   } catch (e) {}
-  return blank();
+  return { flat: true, cols: 10, rows: 10, shift: 1, cells: blank(100), holes: [] };
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(cells)); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state())); } catch (e) {} }
 
-function label(i) { return 'ABCDEFGHIJ'[i % COLS] + (Math.floor(i / COLS) + 1); }
+function label(i) { return String.fromCharCode(65 + i % COLS) + (Math.floor(i / COLS) + 1); }
 
-// Odd rows are shifted half a hex right.
 function centre(i) {
   const r = Math.floor(i / COLS), c = i % COLS;
-  return [PAD + W / 2 + c * W + (r % 2) * W / 2, PAD + R + r * 1.5 * R];
+  if (FLAT) return [PAD + R + c * 1.5 * R, PAD + W / 2 + r * W + (c % 2 === SHIFT ? W / 2 : 0)];
+  return [PAD + W / 2 + c * W + (r % 2 === SHIFT ? W / 2 : 0), PAD + R + r * 1.5 * R];
 }
 
 function points(cx, cy, r) {
   const p = [];
   for (let k = 0; k < 6; k++) {
-    const a = Math.PI / 180 * (60 * k - 90);
+    const a = Math.PI / 180 * (60 * k - (FLAT ? 0 : 90));
     p.push((cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1));
   }
   return p.join(' ');
@@ -126,38 +183,148 @@ function fit(lines) {
   return Math.max(fs, 6);
 }
 
-function draw(selected, scale = 1) {
+// selected: hexes to outline; band: the selection box being dragged, in SVG units.
+function draw(selected, scale = 1, band = null) {
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SW} ${SH}" width="${SW * scale}" height="${SH * scale}" font-family="${FONT}">`;
   s += `<rect width="${SW}" height="${SH}" fill="#fff"/>`;
+  // Hexes, then wormholes, then all text, so a wormhole never hides a name.
+  cells.forEach((cell, i) => {
+    const [cx, cy] = centre(i);
+    s += `<polygon data-i="${i}" points="${points(cx, cy, R)}" fill="${cell.fill || '#fff'}" stroke="#888" stroke-width="1.5"/>`;
+  });
+  s += '<g pointer-events="none">';
+  for (const [a, b] of holes) {
+    if (b == null) continue;           // one known end: drawn as a badge, after the text
+    const [x1, y1] = centre(a), [x2, y2] = centre(b);
+    const t = 0.5 * R / Math.hypot(x2 - x1, y2 - y1), dx = (x2 - x1) * t, dy = (y2 - y1) * t;
+    const e = [[x1 + dx, y1 + dy], [x2 - dx, y2 - dy]].map(p => p.map(v => v.toFixed(1)));
+    const xy = `x1="${e[0][0]}" y1="${e[0][1]}" x2="${e[1][0]}" y2="${e[1][1]}"`;
+    s += `<line ${xy} stroke="#fff" stroke-width="7" stroke-linecap="round"/>`;
+    s += `<line ${xy} stroke="#7b2fbe" stroke-width="3" stroke-dasharray="8 5" stroke-linecap="round"/>`;
+    for (const [x, y] of e) s += `<circle cx="${x}" cy="${y}" r="4.5" fill="#7b2fbe" stroke="#fff" stroke-width="2"/>`;
+  }
   cells.forEach((cell, i) => {
     const [cx, cy] = centre(i), col = ink(cell.fill);
-    s += `<g data-i="${i}"><polygon points="${points(cx, cy, R)}" fill="${cell.fill || '#fff'}" stroke="#888" stroke-width="1.5"/>`;
     s += `<text x="${cx.toFixed(1)}" y="${(cy + 0.68 * R).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="9" fill="${col}" fill-opacity="0.55">${label(i)}</text>`;
     const lines = wrap(cell.text.split('\n').map(l => l.trim()).filter(Boolean));
     if (lines.length) {
       const fs = fit(lines), lh = fs * 1.15, y0 = cy - 4 - (lines.length - 1) * lh / 2;
       lines.forEach((l, k) => {
-        s += `<text x="${cx.toFixed(1)}" y="${(y0 + k * lh).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${fs.toFixed(1)}" font-weight="600" fill="${col}">${esc(l)}</text>`;
+        s += `<text x="${cx.toFixed(1)}" y="${(y0 + k * lh).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${fs.toFixed(1)}" font-weight="600" fill="${col}" stroke="${cell.fill || '#fff'}" stroke-width="3" stroke-linejoin="round" paint-order="stroke">${esc(l)}</text>`;
       });
     }
-    s += '</g>';
   });
-  if (selected != null) {
-    const [cx, cy] = centre(selected), p = points(cx, cy, R - 3);
+  // A wormhole whose other end is unknown: a "?" badge at the top of its hex.
+  for (const [a, b] of holes) {
+    if (b != null) continue;
+    const [cx, cy] = centre(a), y = (cy - 0.62 * R).toFixed(1);
+    s += `<circle cx="${cx.toFixed(1)}" cy="${y}" r="8" fill="#7b2fbe" stroke="#fff" stroke-width="2"/>`;
+    s += `<text x="${cx.toFixed(1)}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="700" fill="#fff">?</text>`;
+  }
+  s += '</g>';
+  for (const i of selected || []) {
+    const [cx, cy] = centre(i), p = points(cx, cy, R - 3);
     s += `<polygon points="${p}" fill="none" stroke="#fff" stroke-width="6" pointer-events="none"/>`;
     s += `<polygon points="${p}" fill="none" stroke="#111" stroke-width="3" pointer-events="none"/>`;
+  }
+  if (band) {
+    s += `<rect x="${band.x}" y="${band.y}" width="${band.w}" height="${band.h}" fill="#1a73e8" fill-opacity="0.12"`
+      + ` stroke="#1a73e8" stroke-width="1.5" stroke-dasharray="5 3" pointer-events="none"/>`;
   }
   return s + '</svg>';
 }
 
+function select(set) {
+  picked = set;
+  sel = set.size === 1 ? [...set][0] : null;
+  const coloured = [...set].find(i => cells[i].fill);
+  if (coloured != null) $('colour').value = cells[coloured].fill;
+  $('text').value = sel == null ? '' : cells[sel].text;
+}
+
 function render() {
-  $('grid').innerHTML = draw(sel);
+  $('grid').innerHTML = draw(picked, 1, drag && drag.band);
   const used = [...new Set(cells.map(c => c.fill).filter(Boolean))];
   $('used').innerHTML = '<button class="swatch none" data-fill="" title="No colour"></button>'
     + used.map(f => `<button class="swatch" data-fill="${f}" style="background:${f}" title="${f}"></button>`).join('');
-  $('where').textContent = sel == null ? 'Click a hex to edit it' : 'Hex ' + label(sel);
-  for (const el of document.querySelectorAll('#colour, #text, #clearHex, .swatch')) el.disabled = sel == null;
+  $('holeList').innerHTML = holes.map((h, k) => h.includes(sel)
+    ? `<button data-h="${k}" title="Remove this wormhole">${label(h[0])} ↔ ${h.length > 1 ? label(h[1]) : '?'} ✕</button>` : '').join('');
+  $('where').textContent = linking != null ? `Click the other end of a wormhole from ${label(linking)}`
+    : picked.size > 1 ? `${picked.size} hexes selected`
+    : sel == null ? 'Click a hex to edit it' : 'Hex ' + label(sel);
+  $('addHole').textContent = linking != null ? 'Cancel wormhole' : 'Add wormhole';
+  $('grid').classList.toggle('linking', linking != null);
+  for (const el of document.querySelectorAll('#colour, #clearHex, #cutHex, #copyHex, .swatch')) el.disabled = !picked.size;
+  for (const el of document.querySelectorAll('#text, #addHole')) el.disabled = sel == null;
+  $('addEnd').disabled = sel == null || linking != null || holes.some(h => h.length === 1 && h[0] === sel);
+  $('pasteHex').disabled = !picked.size || clip == null;
   save();
+}
+
+// A block keeps its shape when pasted elsewhere because positions are held relative to its
+// top-left hex in doubled coordinates: the offset direction counts half hexes, so the half-hex
+// set-over is part of the coordinate.
+function dbl(i) {
+  const r = Math.floor(i / COLS), c = i % COLS;
+  return FLAT ? [c, 2 * r + (c % 2 === SHIFT ? 1 : 0)] : [2 * c + (r % 2 === SHIFT ? 1 : 0), r];
+}
+function hexAt(x, y) {
+  const c = FLAT ? x : (x - (y % 2 === SHIFT ? 1 : 0)) / 2;
+  const r = FLAT ? (y - (x % 2 === SHIFT ? 1 : 0)) / 2 : y;
+  const ok = (n, max) => Number.isInteger(n) && n >= 0 && n < max;
+  return ok(c, COLS) && ok(r, ROWS) ? r * COLS + c : null;
+}
+function topLeft(set) {
+  const i = [...set].reduce((a, b) => {
+    const [ax, ay] = centre(a), [bx, by] = centre(b);
+    return by < ay - 1 || (Math.abs(by - ay) <= 1 && bx < ax) ? b : a;
+  });
+  return dbl(i);
+}
+
+// clip.hexes: [{ at: [dx, dr], fill, text }] for the hexes with something in them.
+// clip.holes: wormholes taken by a cut; each end is { at } if it moves with the block, else { fixed }.
+function take(cut) {
+  const [x0, r0] = topLeft(picked);
+  const rel = i => { const [x, r] = dbl(i); return [x - x0, r - r0]; };
+  clip = {
+    flat: FLAT,
+    hexes: [...picked].filter(i => cells[i].fill || cells[i].text).map(i => ({ at: rel(i), ...cells[i] })),
+    holes: [],
+  };
+  if (!cut) return;
+  // A cut is half of a move, so wormholes go with the hexes.
+  clip.holes = holes.filter(h => picked.has(h[0]) || picked.has(h[1]))
+    .map(h => h.map(i => picked.has(i) ? { at: rel(i) } : { fixed: i }));
+  holes = holes.filter(h => !picked.has(h[0]) && !picked.has(h[1]));
+  for (const i of picked) cells[i] = { fill: null, text: '' };
+  select(picked);
+}
+
+function put() {
+  const [x0, r0] = topLeft(picked);
+  const to = ([dx, dr]) => hexAt(x0 + dx, r0 + dr);
+  const ends = clip.holes.flat().filter(e => e.at);
+  if (clip.flat !== FLAT) {
+    alert('These hexes were copied from a grid with the other hex orientation, so their shape would not carry over.');
+    return;
+  }
+  if ([...clip.hexes, ...ends].some(h => to(h.at) == null)) {
+    alert("The hexes don't all fit there. Pick a hex further from the edge.");
+    return;
+  }
+  for (const h of clip.hexes) cells[to(h.at)] = { fill: h.fill, text: h.text };
+  for (const h of clip.holes) {
+    if (h.length === 1) {
+      const a = to(h[0].at);
+      if (!holes.some(k => k.length === 1 && k[0] === a)) holes.push([a]);
+      continue;
+    }
+    const [a, b] = h.map(e => e.at ? to(e.at) : e.fixed).sort((p, q) => p - q);
+    if (a !== b && b < cells.length && !holes.some(k => k[0] === a && k[1] === b)) holes.push([a, b]);
+  }
+  clip.holes = [];                   // wormholes move once; pasting again is a copy
+  if (clip.hexes.length) select(new Set(clip.hexes.map(h => to(h.at))));
 }
 
 // Rasterise the grid (without the selection outline) at 2x.
@@ -184,7 +351,7 @@ function crc32(bytes) {
 }
 
 function withGrid(png) {
-  const text = new TextEncoder().encode('hexgrid\0' + encodeURIComponent(JSON.stringify(cells)));
+  const text = new TextEncoder().encode('hexgrid\0' + encodeURIComponent(JSON.stringify(state())));
   const chunk = new Uint8Array(12 + text.length), v = new DataView(chunk.buffer);
   v.setUint32(0, text.length);
   chunk.set(new TextEncoder().encode('tEXt'), 4);
@@ -209,43 +376,88 @@ function readGrid(png) {
 
 async function openPng(file) {
   let grid = null;
-  try { grid = readGrid(new Uint8Array(await file.arrayBuffer())); } catch (e) {}
-  if (!Array.isArray(grid) || grid.length !== COLS * ROWS) {
+  try { grid = parse(readGrid(new Uint8Array(await file.arrayBuffer()))); } catch (e) {}
+  if (!grid) {
     alert('No hex grid found in this PNG. Only images downloaded from this page can be reopened, '
       + 'and only if nothing has re-compressed them since.');
     return;
   }
-  if (cells.some(c => c.fill || c.text) && !confirm('Replace the current grid?')) return;
-  // Only accept real colours, since fills are written into SVG attributes.
-  cells = grid.map(c => ({
-    fill: /^#[0-9a-f]{6}$/i.test(c && c.fill) ? c.fill : null,
-    text: String((c && c.text) || ''),
-  }));
-  sel = null;
-  $('text').value = '';
+  if ((holes.length || cells.some(c => c.fill || c.text)) && !confirm('Replace the current grid?')) return;
+  use(grid);
+  select(new Set());
+  linking = null;
   render();
 }
 
-$('grid').addEventListener('click', e => {
-  const g = e.target.closest('[data-i]');
-  if (!g) return;
-  sel = +g.dataset.i;
-  if (cells[sel].fill) $('colour').value = cells[sel].fill;
-  $('text').value = cells[sel].text;
+// A press and release on the grid is a click; moving more than a few pixels draws a selection box.
+const svgPoint = e => new DOMPoint(e.clientX, e.clientY)
+  .matrixTransform($('grid').querySelector('svg').getScreenCTM().inverse());
+
+$('grid').addEventListener('pointerdown', e => {
+  if (e.button !== 0 || !e.target.closest('svg')) return;
+  const p = svgPoint(e), g = e.target.closest('[data-i]');
+  drag = { cx: e.clientX, cy: e.clientY, x: p.x, y: p.y, hex: g ? +g.dataset.i : null,
+           add: e.shiftKey || e.ctrlKey || e.metaKey, band: null };
+  $('grid').setPointerCapture(e.pointerId);
+  e.preventDefault();
+});
+
+$('grid').addEventListener('pointermove', e => {
+  if (!drag || linking != null) return;
+  if (!drag.band && Math.hypot(e.clientX - drag.cx, e.clientY - drag.cy) < 5) return;
+  const p = svgPoint(e);
+  drag.band = { x: Math.min(p.x, drag.x), y: Math.min(p.y, drag.y), w: Math.abs(p.x - drag.x), h: Math.abs(p.y - drag.y) };
+  render();
+});
+
+$('grid').addEventListener('pointercancel', () => { drag = null; render(); });
+
+$('grid').addEventListener('pointerup', () => {
+  if (!drag) return;
+  const { hex, add, band } = drag;
+  drag = null;
+  if (band) {
+    const inside = new Set(cells.map((_, i) => i).filter(i => {
+      const [x, y] = centre(i);
+      return x >= band.x && x <= band.x + band.w && y >= band.y && y <= band.y + band.h;
+    }));
+    select(add ? new Set([...picked, ...inside]) : inside);
+    render();
+    return;
+  }
+  if (hex == null) return;
+  if (linking != null) {
+    const a = Math.min(linking, hex), b = Math.max(linking, hex);
+    if (a !== b && !holes.some(h => h[0] === a && h[1] === b)) {
+      // Linking a hex that had a one-ended wormhole is taken as finding where it goes.
+      holes = holes.filter(h => !(h.length === 1 && (h[0] === a || h[0] === b)));
+      holes.push([a, b]);
+    }
+    linking = null;
+    render();
+    return;
+  }
+  if (add) {
+    const s = new Set(picked);
+    s.has(hex) ? s.delete(hex) : s.add(hex);
+    select(s);
+    render();
+    return;
+  }
+  select(new Set([hex]));
   render();
   $('text').focus();
 });
 
 $('colour').addEventListener('input', e => {
-  if (sel == null) return;
-  cells[sel].fill = e.target.value;
+  for (const i of picked) cells[i].fill = e.target.value;
   render();
 });
 
 $('used').addEventListener('click', e => {
   const b = e.target.closest('[data-fill]');
-  if (!b || sel == null) return;
-  cells[sel].fill = b.dataset.fill || null;
+  if (!b) return;
+  for (const i of picked) cells[i].fill = b.dataset.fill || null;
   if (b.dataset.fill) $('colour').value = b.dataset.fill;
   render();
 });
@@ -256,17 +468,40 @@ $('text').addEventListener('input', e => {
   render();
 });
 
+$('addHole').addEventListener('click', () => {
+  linking = linking == null ? sel : null;
+  render();
+});
+
+$('addEnd').addEventListener('click', () => {
+  holes.push([sel]);
+  render();
+});
+
+$('holeList').addEventListener('click', e => {
+  const b = e.target.closest('[data-h]');
+  if (!b) return;
+  holes.splice(+b.dataset.h, 1);
+  render();
+});
+
+$('cutHex').addEventListener('click', () => { take(true); render(); });
+$('copyHex').addEventListener('click', () => { take(false); render(); });
+$('pasteHex').addEventListener('click', () => { put(); render(); });
+
 $('clearHex').addEventListener('click', () => {
-  cells[sel] = { fill: null, text: '' };
-  $('text').value = '';
+  for (const i of picked) cells[i] = { fill: null, text: '' };
+  holes = holes.filter(h => !picked.has(h[0]) && !picked.has(h[1]));
+  linking = null;
+  select(picked);
   render();
 });
 
 $('clearAll').addEventListener('click', () => {
   if (!confirm('Clear every hex?')) return;
-  cells = blank();
-  sel = null;
-  $('text').value = '';
+  use({ ...state(), flat: true, cells: blank(), holes: [] });
+  linking = null;
+  select(new Set());
   render();
 });
 
@@ -286,8 +521,9 @@ $('openFile').addEventListener('change', e => {
 });
 
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape' || sel == null) return;
-  sel = null;
+  if (e.key !== 'Escape' || !picked.size) return;
+  if (linking != null) linking = null;
+  else select(new Set());
   document.activeElement.blur();
   render();
 });

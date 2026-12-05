@@ -60,6 +60,7 @@ import re
 import statistics
 import sys
 from pathlib import Path
+from typing import Callable
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -326,6 +327,11 @@ CAPITAL_INFRASTRUCTURE = {"economy": 5, "industry": 5, "science": 1}
 STARTING_SHIPS = 10
 
 TERRAIN_PERCENTAGES = {"isNebula": 11.0, "isAsteroidField": 9.0}
+# None: binaries follow wealth, by BINARY_NR_THRESHOLD below. A number: they are
+# rolled like the other terrain instead - that percentage of each pod's field,
+# on stars no other terrain holds - which is the base game's way. This map keeps
+# None; spy_v_spy_teams sets a number.
+BINARY_PERCENTAGE: float | None = None
 BINARY_NR_THRESHOLD = 48                                # terrain follows wealth, but only on
                                                         # neutral stars: a capital is a permutation
                                                         # of CAPITAL_CHANNELS and its 60 would make
@@ -403,11 +409,16 @@ POD_STEP = 360.0 / N_PODS
 LINKS_PER_POD_PAIR = N_WORMHOLE_SLOTS // (N_PODS - 1)
 
 
-def configure(n_pods: int) -> None:
-    """Resize the ring. Everything else is per-pod and unaffected."""
+def configure(n_pods: int, round_robin: bool = True) -> None:
+    """Resize the ring. Everything else is per-pod and unaffected.
+
+    `round_robin` is deal_wormholes' constraint, not the pods'. A builder that
+    deals its own wormholes - spy_v_spy_teams.py - passes False and may then
+    ask for any pod count.
+    """
     global N_PODS, N_PLAYERS, POD_STEP, LINKS_PER_POD_PAIR, OUTPUT
     legal = [n for n in range(2, N_WORMHOLE_SLOTS + 2) if not N_WORMHOLE_SLOTS % (n - 1)]
-    if n_pods not in legal:
+    if round_robin and n_pods not in legal:
         raise SystemExit(f"--pods {n_pods}: a pod's {N_WORMHOLE_SLOTS} wormhole slots have to "
                          f"divide evenly over the other pods, or the links between them come out "
                          f"lopsided and non-reciprocal. Legal: {legal}")
@@ -962,7 +973,29 @@ def solve_ring_radius(pods: list[list[dict]]) -> float:
     return (lo + hi) / 2.0
 
 
-def build() -> tuple[list[dict], list[dict]]:
+def deal_wormholes(stars: list[dict]) -> None:
+    """The ring, unchanged from the placed map.
+
+    Slot k in pod g pairs with the k-th pod along, and slot k always meets slot
+    7-k, so every link runs gateway to post. Both ends start neutral.
+    """
+    by_pod = {pod: [s for s in stars if s["_pod"] == pod] for pod in range(N_PODS)}
+    for pod in range(N_PODS):
+        for slot in range(N_WORMHOLE_SLOTS):
+            here = next(s for s in by_pod[pod] if s["_slot"] == slot)
+            partner_pod = (pod + 1 + slot % (N_PODS - 1)) % N_PODS
+            there = next(s for s in by_pod[partner_pod]
+                         if s["_slot"] == N_WORMHOLE_SLOTS - 1 - slot)
+            here["wormHoleToStarId"] = there["id"]
+
+
+def build(deal: Callable[[list[dict]], None] | None = deal_wormholes
+          ) -> tuple[list[dict], list[dict]]:
+    """Grow, seat, price and link the ring.
+
+    `deal` runs last, once every star has its id and its value. None leaves the
+    wormholes unset for the caller to deal - nothing earlier depends on them.
+    """
     pods = []
     for pod in range(N_PODS):
         members = build_pod(pod)
@@ -1076,15 +1109,25 @@ def build() -> tuple[list[dict], list[dict]]:
         for name in TERRAIN_PERCENTAGES:
             randomise.balance_terrain(field, capitals, BALANCE_HORIZON, name,
                                       tolerance=1.2, preserve="scatter")
+        if BINARY_PERCENTAGE is not None:
+            # Counted against the whole field, like the others, but placed only
+            # on open ground: the same exclusion the wealth rule makes.
+            open_ground = [s for s in field if not s["isNebula"] and not s["isAsteroidField"]]
+            properties.shuffle(open_ground)
+            for star in open_ground[:math.floor(len(field) / 100.0 * BINARY_PERCENTAGE)]:
+                star["isBinaryStar"] = True
+            randomise.balance_terrain(open_ground, capitals, BALANCE_HORIZON, "isBinaryStar",
+                                      tolerance=1.2, preserve="scatter")
 
     # Terrain from wealth, in one place for every star. Anything that already
     # carries terrain of its own keeps it and stays off the binary list.
-    for star in stars:
-        nr = star["naturalResources"]
-        star["isBinaryStar"] = (max(nr.values()) > BINARY_NR_THRESHOLD
-                                and star["playerId"] is None
-                                and not star["isNebula"] and not star["isAsteroidField"]
-                                and not star["isBlackHole"] and not star["isPulsar"])
+    if BINARY_PERCENTAGE is None:
+        for star in stars:
+            nr = star["naturalResources"]
+            star["isBinaryStar"] = (max(nr.values()) > BINARY_NR_THRESHOLD
+                                    and star["playerId"] is None
+                                    and not star["isNebula"] and not star["isAsteroidField"]
+                                    and not star["isBlackHole"] and not star["isPulsar"])
 
     # ---- what the terrain is worth ---------------------------------------
     # map.ts does not merely flag a special star, it overwrites the one channel
@@ -1155,18 +1198,8 @@ def build() -> tuple[list[dict], list[dict]]:
         movable, all_capitals, BALANCE_HORIZON, minimum=NR_MIN, maximum=NR_MAX,
         rounds=12, fixed=pinned)
 
-    # ---- wormholes: the ring, unchanged from the placed map ---------------
-    # Slot k in pod g pairs with the k-th pod along, and slot k always meets slot
-    # 7-k, so every link runs gateway to post. Both ends start neutral.
-    by_pod = {pod: [s for s in stars if s["_pod"] == pod] for pod in range(N_PODS)}
-    for pod in range(N_PODS):
-        for slot in range(N_WORMHOLE_SLOTS):
-            here = next(s for s in by_pod[pod] if s["_slot"] == slot)
-            partner_pod = (pod + 1 + slot % (N_PODS - 1)) % N_PODS
-            there = next(s for s in by_pod[partner_pod]
-                         if s["_slot"] == N_WORMHOLE_SLOTS - 1 - slot)
-            here["wormHoleToStarId"] = there["id"]
-
+    if deal is not None:
+        deal(stars)
     return stars, players
 
 
@@ -1240,7 +1273,7 @@ BANDS = (("opening options", "openings", MAX_OPENING_OPTIONS_SPREAD),
 # --------------------------------------------------------------------------
 
 
-def check(stars: list[dict], players: list[dict]) -> None:
+def check(stars: list[dict], players: list[dict], wormholes: bool = True) -> None:
     failures: list[str] = []
 
     def require(condition: bool, message: str) -> None:
@@ -1309,23 +1342,26 @@ def check(stars: list[dict], players: list[dict]) -> None:
         require(worst >= MIN_SEPARATION,
                 f"pod {pod} has two stars {worst:.0f}u apart, under the {MIN_SEPARATION} floor")
 
-    by_id = {s["id"]: s for s in stars}
-    pairs, links = set(), 0
-    for star in stars:
-        target = star["wormHoleToStarId"]
-        if target is None:
-            continue
-        links += 1
-        other = by_id[target]
-        require(other["wormHoleToStarId"] == star["id"],
-                f"wormhole {star['id']} -> {target} is not reciprocal")
-        require(other["_pod"] != star["_pod"], f"wormhole {star['id']} does not leave its pod")
-        pairs.add(frozenset((star["_pod"], other["_pod"])))
-    require(links == N_PODS * N_WORMHOLE_SLOTS,
-            f"{links} wormhole ends, expected {N_PODS * N_WORMHOLE_SLOTS}")
-    if N_PODS > 2:
-        require(len(pairs) == N_PODS * (N_PODS - 1) // 2,
-                f"{len(pairs)} pod pairs linked, expected every one")
+    # deal_wormholes' promises. A builder that deals its own checks its own.
+    if wormholes:
+        by_id = {s["id"]: s for s in stars}
+        pairs, links = set(), 0
+        for star in stars:
+            target = star["wormHoleToStarId"]
+            if target is None:
+                continue
+            links += 1
+            other = by_id[target]
+            require(other["wormHoleToStarId"] == star["id"],
+                    f"wormhole {star['id']} -> {target} is not reciprocal")
+            require(other["_pod"] != star["_pod"],
+                    f"wormhole {star['id']} does not leave its pod")
+            pairs.add(frozenset((star["_pod"], other["_pod"])))
+        require(links == N_PODS * N_WORMHOLE_SLOTS,
+                f"{links} wormhole ends, expected {N_PODS * N_WORMHOLE_SLOTS}")
+        if N_PODS > 2:
+            require(len(pairs) == N_PODS * (N_PODS - 1) // 2,
+                    f"{len(pairs)} pod pairs linked, expected every one")
 
     # --- and the pods really are different --------------------------------
     signatures = set()
@@ -1369,21 +1405,35 @@ def report(stars: list[dict], players: list[dict]) -> None:
 
     print(f"pods                {N_PODS} on a ring, {PLAYERS_PER_POD} players each, each grown "
           f"by generate.irregular on its own seed")
-    print(f"stars               {len(stars)}  ({STARS_PER_POD} per pod: "
-          f"{PLAYERS_PER_POD * STARS_PER_PLAYER} grown, 1 pulsar, {PLAYERS_PER_POD} posts)")
+    # Counted off pod 0 rather than read from the constants, so a builder that
+    # adds stars of its own - spy_v_spy_teams.py's spare posts - reports them.
+    posts0 = sum(1 for s in pod0 if s["isBlackHole"])
+    print(f"stars               {len(stars)}  ({len(pod0)} per pod: "
+          f"{len(pod0) - 1 - posts0} grown, 1 pulsar, {posts0} posts)")
     print(f"players             {len(players)}")
     print(f"lattice             {POD_SEPARATION:.0f}u separation; pod 0 runs to "
           f"{max(dist(point_of(s), point_of(core0)) for s in pod0):.0f}u")
-    print(f"wormholes           {N_PODS * N_WORMHOLE_SLOTS // 2} pairs, all neutral, "
-          f"{LINKS_PER_POD_PAIR} link(s) between every pair of pods")
+    # Counted off the stars rather than read from LINKS_PER_POD_PAIR, which is
+    # deal_wormholes' arithmetic and wrong for a builder that deals its own.
+    by_id = {s["id"]: s for s in stars}
+    per_pair: dict[frozenset, int] = {frozenset((a, b)): 0 for a in range(N_PODS)
+                                      for b in range(a + 1, N_PODS)}
+    for star in stars:
+        if star["wormHoleToStarId"] is not None and star["isBlackHole"]:
+            per_pair[frozenset((star["_pod"], by_id[star["wormHoleToStarId"]]["_pod"]))] += 1
+    tally = {n: sum(1 for v in per_pair.values() if v == n) for n in sorted(set(per_pair.values()))}
+    spread_of_links = (f"{next(iter(tally))} link(s) between every pair of pods" if len(tally) == 1
+                       else ", ".join(f"{pairs} pod pairs linked {n} times" for n, pairs in tally.items()))
+    print(f"wormholes           {sum(per_pair.values())} pairs, all neutral, {spread_of_links}")
     print(f"opening (exact)     {STARTING_STARS} stars worth "
           f"{sum(sum(s['naturalResources'].values()) for s in m['owned'][players[0]['id']])} "
           f"natural resources, identical for all {N_PLAYERS} players")
-    watching = sum(1 for post in stars if post["isBlackHole"]
-                   and any(s["homeStar"] and s["_pod"] == post["_pod"]
-                           and dist(point_of(post), point_of(s)) <= POST_SCAN
-                           for s in stars))
-    print(f"posts               {N_PLAYERS}, each watching one player and no other; "
+    player_posts = [s for s in stars if s["_role"] == "post"]
+    watching = sum(1 for post in player_posts
+                   if any(s["homeStar"] and s["_pod"] == post["_pod"]
+                          and dist(point_of(post), point_of(s)) <= POST_SCAN
+                          for s in stars))
+    print(f"posts               {len(player_posts)}, each watching one player and no other; "
           f"{watching} of them also catch that player's capital")
     print(f"how unalike         capital distance from its own core spans "
           f"{min(capital_radii):.0f}-{max(capital_radii):.0f}u; median radial rank disagrees by "
